@@ -1,0 +1,862 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Admin — Lặng Studio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap">
+<style>
+:root{
+  --ivory:#f8f4ec;
+  --ivory-soft:#fbf8f2;
+  --ivory-lace:#f3ead7;
+  --espresso:#241916;
+  --fg:#1b1513;
+  --mute:#655950;
+  --line:#e3d7c3;
+  --tint:#f1e9d8;
+  --crimson:#6b1822;
+  --crimson-bright:#8f1f2d;
+  --acc:#b38b47;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Be Vietnam Pro',system-ui,sans-serif
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ivory);color:var(--fg);font:300 14px/1.6 var(--sans)}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:auto;padding:20px 18px 60px}
+header{position:sticky;top:0;z-index:10;background:rgba(251,248,242,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:1240px;margin:auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font:600 22px var(--serif);letter-spacing:.26em;color:var(--espresso)}
+.pill{border:1px solid var(--line);background:var(--ivory-soft);padding:6px 13px;border-radius:999px;font-size:12px;cursor:pointer}
+.pill:hover{border-color:var(--crimson-bright);color:var(--crimson-bright)}
+.card{background:var(--ivory-soft);border:1px solid var(--line);padding:18px;margin-top:16px}
+h1,h2{font-family:var(--serif);font-weight:500;margin:0 0 12px;color:var(--espresso)}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.section-head h2{margin:0}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid-2{grid-template-columns:1fr}}
+.hero-admin-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:16px;align-items:start}
+@media(max-width:860px){.hero-admin-grid{grid-template-columns:1fr}}
+.hero-preview-box{border:1px solid var(--line);background:var(--ivory);padding:10px}
+.hero-preview-box img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border:1px solid var(--line)}
+.hero-preview-empty{aspect-ratio:4/3;display:grid;place-items:center;border:1px dashed var(--line);color:var(--mute);font-size:12px;text-align:center;padding:12px}
+.field{display:grid;gap:4px;margin-bottom:10px;font-size:12px;color:var(--mute)}
+.field input,.field select,.field textarea{border:1px solid var(--line);background:var(--ivory);padding:9px 11px;color:var(--fg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--espresso);padding:8px 16px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;background:var(--ivory-soft)}
+.btn.solid{background:var(--espresso);border-color:var(--espresso);color:var(--ivory-soft)}
+.btn.crimson{background:var(--crimson);border-color:var(--crimson-bright);color:var(--ivory-soft)}
+.btn.danger{border-color:#b82535;color:#b82535;background:#fff}
+.btn.sm{padding:6px 11px;font-size:11px}
+
+.lock-overlay{position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:18px;background:radial-gradient(circle at 50% 20%,rgba(251,248,242,.97),rgba(36,25,22,.92));backdrop-filter:blur(10px)}
+.lock-overlay.hidden{display:none}
+.lock-card{width:min(420px,100%);background:var(--ivory-soft);border:1px solid var(--line);padding:28px 24px;box-shadow:0 24px 60px rgba(36,25,22,.28);text-align:center}
+.lock-eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--crimson);margin-bottom:6px}
+.lock-card h1{font-size:32px;margin-bottom:6px}
+.lock-card p{margin:0 0 18px;font-size:13px;color:var(--mute)}
+.lock-input{width:100%;border:1px solid var(--line);background:var(--ivory);padding:12px 14px;text-align:center;font-size:18px;letter-spacing:.35em;margin-bottom:12px}
+.lock-err{min-height:20px;font-size:12px;color:#b82535;margin-bottom:10px}
+.lock-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+
+.quick-add-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.quick-add-row input,.quick-add-row select{border:1px solid var(--line);background:var(--ivory);padding:8px 10px;font-size:13px}
+.quick-add-row input[type="color"]{width:48px;height:36px;padding:2px}
+.quick-add-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+.palette-box{border:1px solid var(--line);background:var(--ivory);padding:12px;margin-bottom:12px}
+.palette-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 10px}
+.color-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border:1px solid var(--line);background:var(--ivory-soft);border-radius:999px;font-size:12px;cursor:pointer}
+.color-chip[aria-pressed="true"]{border-color:var(--crimson);background:var(--ivory-lace);box-shadow:inset 0 0 0 1px var(--crimson);font-weight:500}
+.color-dot{width:14px;height:14px;border-radius:50%;border:1px solid rgba(36,25,22,.3)}
+.custom-color-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.custom-color-row input[type="text"]{border:1px solid var(--line);background:var(--ivory-soft);padding:7px 10px;font-size:12px;min-width:160px}
+.custom-color-row input[type="color"]{width:42px;height:34px;padding:2px;border:1px solid var(--line);background:var(--ivory-soft)}
+
+.gallery-editor{border:1px solid var(--line);background:var(--ivory);padding:12px;margin-bottom:12px}
+.gallery-add{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.gallery-add input[type="text"]{flex:1;min-width:200px;border:1px solid var(--line);background:var(--ivory-soft);padding:8px 10px;font-size:12px}
+.gallery-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.g-item{border:1px solid var(--line);background:var(--ivory-soft);padding:6px;display:grid;gap:6px}
+.g-item img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;border:1px solid var(--line)}
+.g-actions{display:flex;gap:4px;justify-content:space-between;flex-wrap:wrap}
+
+.voucher-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.voucher-row input,.voucher-row select{border:1px solid var(--line);background:var(--ivory);padding:8px 10px;font-size:13px}
+.voucher-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.v-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--ivory);padding:6px 12px;border-radius:999px;font-size:12px}
+.v-chip.off{opacity:.55}
+
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:middle}
+th{background:var(--tint);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--espresso)}
+.mini-thumbs{display:flex;gap:4px;align-items:center}
+.mini-thumbs img{width:32px;height:42px;object-fit:cover;border:1px solid var(--line)}
+.swatch-mini{display:inline-flex;align-items:center;gap:4px;margin-top:4px;flex-wrap:wrap}
+.swatch-mini i{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid rgba(36,25,22,.28)}
+.status{font-size:12px;color:var(--crimson);margin-left:8px}
+.meta{font-size:12px;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="lock-overlay" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+  <form class="lock-card" id="lockForm">
+    <div class="lock-eyebrow">Lặng Studio · Bảo mật</div>
+    <h1 id="lockTitle">Mở khóa Admin</h1>
+    <p>Nhập mật khẩu quản trị để chỉnh sửa sản phẩm, mã giảm giá và đơn hàng.</p>
+    <input class="lock-input" id="passInput" type="password" inputmode="numeric" autocomplete="current-password" placeholder="••••••" required autofocus>
+    <div class="lock-err" id="lockErr"></div>
+    <div class="lock-actions">
+      <button class="btn crimson" type="submit">Mở khóa</button>
+      <a class="btn" href="./index.html">Về cửa hàng</a>
+    </div>
+  </form>
+</div>
+
+<header>
+  <div class="bar">
+    <a class="logo" href="./index.html">LẶNG · ADMIN</a>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <a class="pill" href="./index.html">Xem cửa hàng</a>
+      <button class="pill" id="resetBtn" type="button">Khôi phục 12 SP mẫu</button>
+      <button class="pill" id="changePassBtn" type="button">Đổi mật khẩu</button>
+      <button class="pill" id="lockBtn" type="button">Khóa lại</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="adminMain" aria-hidden="true">
+  <!-- 0. CHỈNH SỬA HERO & THƯƠNG HIỆU -->
+  <section class="card">
+    <h2>0. Chỉnh sửa Hero &amp; Thương hiệu</h2>
+    <form id="heroForm" class="hero-admin-grid">
+      <div>
+        <div class="grid-2">
+          <label class="field">Tên thương hiệu<input id="siteBrand" required placeholder="LẶNG"></label>
+          <label class="field">Dòng phụ (Eyebrow)<input id="heroEyebrow" placeholder="Atelier Classique · Kem Ivory 2026"></label>
+        </div>
+        <label class="field">Tiêu đề chính (H1)<input id="heroTitle" required placeholder="Vẻ đẹp quý phái trong từng đường cắt"></label>
+        <label class="field">Mô tả ngắn<textarea id="heroSub" rows="2" placeholder="Phom dáng cổ điển, chất liệu bền vững..."></textarea></label>
+        <div class="grid-2">
+          <label class="field">Nút chính<input id="ctaPrimaryText" placeholder="Khám phá bộ sưu tập"></label>
+          <label class="field">Nút phụ<input id="ctaSecondaryText" placeholder="Về Lặng Studio"></label>
+        </div>
+        <div class="grid-2">
+          <label class="field">URL ảnh Hero<input id="heroImgUrl" type="text" placeholder="https://... hoặc ./anh.jpg"></label>
+          <label class="field">Hoặc tải ảnh Hero từ máy<input id="heroImgFile" type="file" accept="image/*"></label>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <button class="btn crimson" type="submit">Lưu Hero &amp; Thương hiệu</button>
+          <button class="btn" id="clearHeroImgBtn" type="button">Xóa ảnh Hero (dùng SVG)</button>
+          <button class="btn" id="resetHeroBtn" type="button">Mặc định</button>
+          <span class="status" id="heroStatus"></span>
+        </div>
+      </div>
+      <div class="hero-preview-box">
+        <div class="meta" style="margin-bottom:6px">Xem trước ảnh Hero</div>
+        <div id="heroPreview"></div>
+      </div>
+    </form>
+  </section>
+
+  <!-- 1. THÊM SẢN PHẨM MỚI VÀO WEB -->
+  <section class="card">
+    <h2>1. Thêm sản phẩm mới vào web</h2>
+    <form id="quickAddForm">
+      <div class="quick-add-row">
+        <input id="qaTen" placeholder="Tên sản phẩm" required style="flex:1.4;min-width:170px">
+        <input id="qaGia" type="number" min="0" step="1000" placeholder="Giá (₫)" required style="width:130px">
+        <input id="qaTon" type="number" min="0" value="10" placeholder="Tồn" style="width:80px">
+        <select id="qaNhom">
+          <option value="g1">Đông 2026 (g1)</option>
+          <option value="g2">Linen (g2)</option>
+        </select>
+        <select id="qaKieu">
+          <option value="ao">Áo</option>
+          <option value="khoac">Áo khoác</option>
+          <option value="dam">Đầm</option>
+          <option value="vay">Chân váy</option>
+          <option value="quan">Quần</option>
+        </select>
+        <input id="qaMau" type="color" value="#6b1822" title="Màu chủ đạo">
+        <input id="qaUrl" type="text" placeholder="URL ảnh (tùy chọn)" style="flex:1;min-width:160px">
+        <input id="qaFiles" type="file" accept="image/*" multiple style="max-width:210px">
+      </div>
+      <div class="quick-add-actions">
+        <button class="btn solid" type="submit">+ Thêm sản phẩm vào web</button>
+        <button class="btn" id="restore12Btn" type="button">Khôi phục 12 SP mẫu</button>
+        <span class="status" id="qaStatus"></span>
+      </div>
+    </form>
+  </section>
+
+  <!-- 2. MÃ GIẢM GIÁ -->
+  <section class="card">
+    <h2>2. Mã giảm giá</h2>
+    <form id="voucherForm" class="voucher-row">
+      <input id="vCode" placeholder="Mã (VD: TET20)" required style="width:170px;text-transform:uppercase">
+      <select id="vType">
+        <option value="percent">Giảm %</option>
+        <option value="amount">Giảm tiền (₫)</option>
+        <option value="freeship">Miễn phí ship</option>
+      </select>
+      <input id="vValue" type="number" min="0" value="15" style="width:110px">
+      <input id="vMin" type="number" min="0" value="0" placeholder="Đơn tối thiểu" style="width:120px">
+      <button class="btn solid" type="submit">+ Thêm mã</button>
+    </form>
+    <div class="voucher-chips" id="voucherList"></div>
+  </section>
+
+  <!-- 3. KIỂM TRA ĐƠN HÀNG -->
+  <section class="card">
+    <div class="section-head">
+      <h2>3. Kiểm tra đơn hàng</h2>
+      <select id="orderFilter" style="border:1px solid var(--line);background:var(--ivory);padding:7px 11px;font-size:13px">
+        <option value="all">Tất cả</option>
+        <option value="pending">pending</option>
+        <option value="confirmed">confirmed</option>
+        <option value="shipping">shipping</option>
+        <option value="completed">completed</option>
+        <option value="cancelled">cancelled</option>
+      </select>
+    </div>
+    <div style="overflow:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Mã</th>
+            <th>Khách</th>
+            <th>Sản phẩm</th>
+            <th>Mã giảm</th>
+            <th>Tổng</th>
+            <th>Trạng thái</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody id="orderBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FORM SỬA CHI TIẾT, QUYỀN CHỌN MÀU & NHIỀU ẢNH -->
+  <section class="card" id="editCard">
+    <h2>Chỉnh sửa sản phẩm, Quyền chọn màu &amp; Bộ nhiều ảnh</h2>
+    <form id="spForm">
+      <input type="hidden" id="spId">
+      <div class="grid-2">
+        <label class="field">Tên sản phẩm<input id="spTen" required></label>
+        <label class="field">BST
+          <select id="spNhom">
+            <option value="g1">Đông 2026 (g1)</option>
+            <option value="g2">Linen (g2)</option>
+          </select>
+        </label>
+        <label class="field">Giá (₫)<input id="spGia" type="number" min="0" step="1000" required></label>
+        <label class="field">Tồn kho<input id="spTon" type="number" min="0" required></label>
+        <label class="field">Kiểu dáng
+          <select id="spKieu">
+            <option value="ao">Áo</option>
+            <option value="khoac">Áo khoác</option>
+            <option value="dam">Đầm</option>
+            <option value="vay">Chân váy</option>
+            <option value="quan">Quần</option>
+          </select>
+        </label>
+        <label class="field">Màu chủ đạo<input id="spMau" type="color" value="#6b1822"></label>
+      </div>
+
+      <div class="palette-box">
+        <div class="section-head" style="margin-bottom:4px">
+          <div class="field" style="margin:0">
+            <b>Quyền chọn màu cho khách (bảng màu sản phẩm)</b>
+            <span>Bật/tắt các màu được phép chọn hoặc thêm màu mới</span>
+          </div>
+          <label class="pill" style="display:inline-flex;align-items:center;gap:6px">
+            <input type="checkbox" id="spAllowColor" checked> Cho phép khách chọn màu
+          </label>
+        </div>
+        <div class="palette-chips" id="colorChips"></div>
+        <div class="custom-color-row">
+          <input type="color" id="newColorHex" value="#8d682c" title="Chọn mã màu">
+          <input type="text" id="newColorName" placeholder="Tên màu mới (VD: Rêu cổ)">
+          <button type="button" class="btn sm" id="addColorBtn">+ Thêm màu</button>
+          <button type="button" class="btn sm" id="resetColorsBtn">Màu mặc định</button>
+        </div>
+      </div>
+
+      <div class="gallery-editor">
+        <div class="field" style="margin-bottom:6px">
+          <b>Thêm nhiều ảnh cho cùng 1 sản phẩm</b> (chọn nhiều file từ máy hoặc dán nhiều URL, mỗi dòng 1 ảnh)
+        </div>
+        <div class="gallery-add">
+          <input type="file" id="spFiles" accept="image/*" multiple>
+          <input type="text" id="spUrlInp" placeholder="Dán URL ảnh rồi bấm Thêm URL...">
+          <button class="btn sm" id="addUrlBtn" type="button">Thêm URL</button>
+        </div>
+        <textarea id="spUrlsBulk" rows="2" placeholder="Hoặc dán nhiều URL (mỗi dòng 1 link)..." style="width:100%;border:1px solid var(--line);background:var(--ivory-soft);padding:8px;font-size:12px;margin-bottom:8px"></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+          <button class="btn sm" id="addBulkBtn" type="button">Nạp loạt URL</button>
+          <button class="btn sm" id="clearGalleryBtn" type="button">Xóa hết ảnh</button>
+        </div>
+        <div class="gallery-list" id="galleryList"></div>
+      </div>
+
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button class="btn crimson" type="submit">Lưu sản phẩm</button>
+        <button class="btn" id="cancelEditBtn" type="button">Làm mới form</button>
+        <span class="status" id="saveStatus"></span>
+      </div>
+    </form>
+  </section>
+
+  <!-- DANH SÁCH SẢN PHẨM -->
+  <section class="card">
+    <h2>Danh sách sản phẩm</h2>
+    <div style="overflow:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Ảnh &amp; Màu</th>
+            <th>Tên</th>
+            <th>BST</th>
+            <th>Giá</th>
+            <th>Tồn</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody id="spBody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+const KP='lang_studio_v2_products',KO='lang_studio_v2_orders',KV='lang_studio_v2_vouchers',KS='lang_studio_v2_site',KR='lang_studio_v2_rev',KT='lang_studio_v2_ping',KAUTH='lang_studio_v2_admin_pass';
+const DEFAULT_PASS='123456';
+let unlocked=false;
+
+function getAdminPass(){
+  try{
+    const saved=localStorage.getItem(KAUTH);
+    return saved&&saved.length?saved:DEFAULT_PASS;
+  }catch(e){return DEFAULT_PASS;}
+}
+function setLockState(isUnlocked){
+  unlocked=Boolean(isUnlocked);
+  $('#lockScreen').classList.toggle('hidden',unlocked);
+  $('#adminMain').setAttribute('aria-hidden',String(!unlocked));
+  if(!unlocked){
+    $('#passInput').value='';
+    $('#lockErr').textContent='';
+    setTimeout(()=>$('#passInput')?.focus(),40);
+  }
+}
+
+let ch=null;try{ch=new BroadcastChannel('lang_studio_v2_channel')}catch(e){}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tien=n=>Number(n||0).toLocaleString('vi-VN')+'₫';
+const safeSrc=s=>{const t=String(s||'').trim();return /^(https?:\/\/|data:image\/|blob:|\.?\/)/i.test(t)?t:''};
+
+const DEFAULT_SITE={
+  brand:'LẶNG',
+  heroEyebrow:'Atelier Classique · Kem Ivory 2026',
+  heroTitle:'Vẻ đẹp quý phái trong từng đường cắt',
+  heroSub:'Phom dáng cổ điển, chất liệu bền vững, đồng bộ trực tiếp từ hệ thống quản trị.',
+  ctaPrimaryText:'Khám phá bộ sưu tập',
+  ctaSecondaryText:'Về Lặng Studio',
+  heroImg:''
+};
+
+const PRESET_COLORS=[
+  {name:'Kem Ivory',hex:'#f8f4ec'},
+  {name:'Đỏ rượu Oxblood',hex:'#6b1822'},
+  {name:'Nâu Espresso',hex:'#241916'},
+  {name:'Vàng cổ',hex:'#b38b47'},
+  {name:'Đen Obsidian',hex:'#1b1513'}
+];
+
+const DEFAULT_SP=[
+ {id:1,ten:'Áo blazer nhung Sương',gia:2450000,ton:8,daBan:42,danhGia:4.9,kieu:'ao',mau:'#6b1822',nhom:'g1',anh:'',gallery:[],allowColor:true,colors:[...PRESET_COLORS]},
+ {id:2,ten:'Đầm ren Hạ Vy',gia:2890000,ton:5,daBan:31,danhGia:4.8,kieu:'dam',mau:'#241916',nhom:'g1',anh:'',gallery:[],allowColor:true,colors:[...PRESET_COLORS]},
+ {id:3,ten:'Áo măng tô Đà Lạt',gia:3600000,ton:3,daBan:54,danhGia:5.0,kieu:'khoac',mau:'#8d682c',nhom:'g1',anh:'',gallery:[],allowColor:true,colors:[...PRESET_COLORS]},
+ {id:4,ten:'Chân váy bút chì Mây',gia:1250000,ton:12,daBan:27,danhGia:4.7,kieu:'vay',mau:'#3b231d',nhom:'g1',anh:'',gallery:[],allowColor:true,colors:[...PRESET_COLORS]},
+ {id:5,ten:'Áo sơ mi nơ cổ An',gia:1150000,ton:9,daBan:63,danhGia:4.9,kieu:'ao',mau:'#8f1f2d',nhom:'g1',anh:'',gallery:[],allowColor:true,colors:[...PRESET_COLORS]},
+ {id:6,ten:'Quần ống rộng Khói',gia:1390000,ton:6,daBan:38,danhGia:4.8,kieu:'quan',mau:'#241916',nhom:'g1',anh:'',gallery:[],allowColor:true,colors:[...PRESET_COLORS]},
+ {id:7,ten:'Đầm nhung Đêm Đông',gia:14000000,ton:3,daBan:19,danhGia:4.9,kieu:'dam',mau:'#1b1513',nhom:'g1',anh:'',gallery:[],allowColor:true,colors:[...PRESET_COLORS]},
+ {id:8,ten:'Áo khoác dạ Lam',gia:2980000,ton:0,daBan:45,danhGia:4.8,kieu:'khoac',mau:'#5c161e',nhom:'g1',anh:'',gallery:[],allowColor:true,colors:[...PRESET_COLORS]},
+ {id:9,ten:'Sơ mi linen Cát',gia:890000,ton:15,daBan:81,danhGia:4.9,kieu:'ao',mau:'#b38b47',nhom:'g2',anh:'',gallery:[],allowColor:true,colors:[...PRESET_COLORS]},
+ {id:10,ten:'Đầm linen Nắng',gia:1490000,ton:7,daBan:52,danhGia:4.8,kieu:'dam',mau:'#6b1822',nhom:'g2',anh:'',gallery:[],allowColor:true,colors:[...PRESET_COLORS]},
+ {id:11,ten:'Quần linen Gió',gia:950000,ton:11,daBan:34,danhGia:4.7,kieu:'quan',mau:'#3b231d',nhom:'g2',anh:'',gallery:[],allowColor:true,colors:[...PRESET_COLORS]},
+ {id:12,ten:'Chân váy linen Trà',gia:850000,ton:4,daBan:29,danhGia:4.8,kieu:'vay',mau:'#8d682c',nhom:'g2',anh:'',gallery:[],allowColor:true,colors:[...PRESET_COLORS]}
+];
+const DEFAULT_VOU=[
+ {code:'MOCLAN10',type:'percent',value:10,min:0,active:true},
+ {code:'FREESHIP',type:'freeship',value:0,min:0,active:true}
+];
+
+let siteDraft={...DEFAULT_SITE};
+let galleryDraft=[];
+let colorDraft=[...PRESET_COLORS];
+let products=[];
+let vouchers=[];
+let orders=[];
+
+function bumpSync(){
+  const rev=String(Date.now());
+  localStorage.setItem(KR,rev);
+  localStorage.setItem(KT,String(Date.now()));
+  try{ch&&ch.postMessage({type:'sync',rev})}catch(e){}
+}
+
+function readFilesAsDataUrls(files){
+  return Promise.all([...files].map(f=>new Promise(res=>{
+    const r=new FileReader();
+    r.onload=()=>res(safeSrc(String(r.result||'')));
+    r.onerror=()=>res('');
+    r.readAsDataURL(f);
+  }))).then(list=>list.filter(Boolean));
+}
+
+function normalizeColors(raw){
+  if(!Array.isArray(raw)||!raw.length)return PRESET_COLORS.map(x=>({...x}));
+  return raw.map(c=>({
+    name:String(c?.name||'Màu').trim()||'Màu',
+    hex:/^#[0-9a-fA-F]{6}$/.test(String(c?.hex||''))?c.hex:'#6b1822'
+  }));
+}
+
+function renderHeroForm(){
+  $('#siteBrand').value=siteDraft.brand||DEFAULT_SITE.brand;
+  $('#heroEyebrow').value=siteDraft.heroEyebrow??DEFAULT_SITE.heroEyebrow;
+  $('#heroTitle').value=siteDraft.heroTitle||DEFAULT_SITE.heroTitle;
+  $('#heroSub').value=siteDraft.heroSub||DEFAULT_SITE.heroSub;
+  $('#ctaPrimaryText').value=siteDraft.ctaPrimaryText||DEFAULT_SITE.ctaPrimaryText;
+  $('#ctaSecondaryText').value=siteDraft.ctaSecondaryText||DEFAULT_SITE.ctaSecondaryText;
+  $('#heroImgUrl').value=siteDraft.heroImg||'';
+  const src=safeSrc(siteDraft.heroImg);
+  $('#heroPreview').innerHTML=src
+    ?`<img src="${esc(src)}" alt="Hero preview">`
+    :'<div class="hero-preview-empty">Đang dùng SVG mặc định của Lặng Studio</div>';
+}
+
+function loadAll(){
+  try{
+    const rawS=JSON.parse(localStorage.getItem(KS)||'{}');
+    siteDraft={...DEFAULT_SITE,...rawS,heroImg:safeSrc(rawS.heroImg||rawS.heroImage||rawS.banner)};
+  }catch(e){siteDraft={...DEFAULT_SITE};}
+
+  try{
+    const rawP=localStorage.getItem(KP);
+    if(!rawP){products=DEFAULT_SP.map(x=>({...x,colors:x.colors.map(c=>({...c}))}));localStorage.setItem(KP,JSON.stringify(products));}
+    else{
+      const arr=JSON.parse(rawP);
+      products=Array.isArray(arr)?arr.map(p=>{
+        const g=Array.isArray(p.gallery)?p.gallery.map(safeSrc).filter(Boolean):[];
+        const main=safeSrc(p.anh)||g[0]||'';
+        if(main && !g.includes(main))g.unshift(main);
+        return {...p,anh:main,gallery:g,allowColor:p.allowColor!==false,colors:normalizeColors(p.colors)};
+      }):[];
+    }
+  }catch(e){products=DEFAULT_SP.map(x=>({...x,colors:x.colors.map(c=>({...c}))}));}
+
+  try{
+    const rawV=localStorage.getItem(KV);
+    if(!rawV){vouchers=DEFAULT_VOU.map(x=>({...x}));localStorage.setItem(KV,JSON.stringify(vouchers));}
+    else{const arr=JSON.parse(rawV);vouchers=Array.isArray(arr)?arr:[];}
+  }catch(e){vouchers=DEFAULT_VOU.map(x=>({...x}));}
+
+  try{
+    const arr=JSON.parse(localStorage.getItem(KO)||'[]');
+    orders=Array.isArray(arr)?arr:[];
+  }catch(e){orders=[];}
+}
+
+function saveSite(){
+  localStorage.setItem(KS,JSON.stringify(siteDraft));
+  bumpSync();
+  renderHeroForm();
+}
+function saveProducts(){
+  localStorage.setItem(KP,JSON.stringify(products));
+  bumpSync();
+  renderTable();
+}
+function saveVouchers(){
+  localStorage.setItem(KV,JSON.stringify(vouchers));
+  bumpSync();
+  renderVouchers();
+}
+function saveOrders(){
+  localStorage.setItem(KO,JSON.stringify(orders));
+  bumpSync();
+  renderOrders();
+}
+
+function renderColorChips(){
+  const activeHexes=new Set(colorDraft.map(c=>c.hex.toLowerCase()));
+  const merged=[...PRESET_COLORS,...colorDraft.filter(c=>!PRESET_COLORS.some(p=>p.hex.toLowerCase()===c.hex.toLowerCase()))];
+  $('#colorChips').innerHTML=merged.map(c=>{
+    const on=activeHexes.has(c.hex.toLowerCase());
+    return `<button type="button" class="color-chip" data-toggle-color="${esc(c.hex)}" data-color-name="${esc(c.name)}" aria-pressed="${on}">
+      <span class="color-dot" style="background:${esc(c.hex)}"></span>${esc(c.name)}
+    </button>`;
+  }).join('');
+}
+
+function renderGalleryDraft(){
+  $('#galleryList').innerHTML=galleryDraft.length
+    ?galleryDraft.map((src,i)=>`
+      <div class="g-item">
+        <img src="${esc(src)}" alt="Ảnh ${i+1}">
+        <div class="meta">${i===0?'Ảnh chính':'Ảnh #'+(i+1)}</div>
+        <div class="g-actions">
+          ${i>0?`<button type="button" class="btn sm" data-gmove="${i},-1">←</button>`:''}
+          ${i<galleryDraft.length-1?`<button type="button" class="btn sm" data-gmove="${i},1">→</button>`:''}
+          <button type="button" class="btn sm" data-gdel="${i}">Xóa</button>
+        </div>
+      </div>`).join('')
+    :'<div class="meta">Chưa có ảnh nào trong bộ sưu tập của sản phẩm này.</div>';
+}
+
+function renderVouchers(){
+  $('#voucherList').innerHTML=vouchers.length
+    ?vouchers.map((v,i)=>`
+      <span class="v-chip ${v.active===false?'off':''}">
+        <b>${esc(v.code)}</b>
+        <span>${v.type==='percent'?v.value+'%':v.type==='amount'?tien(v.value):'Freeship'}</span>
+        <button type="button" class="btn sm" data-vtoggle="${i}">${v.active===false?'Tắt':'Bật'}</button>
+        <button type="button" class="btn sm" data-vdel="${i}">×</button>
+      </span>`).join('')
+    :'<span class="meta">Chưa có mã giảm giá.</span>';
+}
+
+function renderOrders(){
+  const filter=$('#orderFilter').value;
+  const rows=orders.filter(o=>filter==='all'||(o.status||'pending')===filter);
+  const statuses=['pending','confirmed','shipping','completed','cancelled'];
+  $('#orderBody').innerHTML=rows.length?rows.map(o=>{
+    const itemsText=(o.items||[]).map(it=>`${esc(it.n)} (${esc(it.co)}) ×${it.q}`).join(', ')||'—';
+    const realIdx=orders.findIndex(x=>x.code===o.code);
+    return `<tr>
+      <td><b>${esc(o.code)}</b><div class="meta">${esc(o.date||'')}</div></td>
+      <td><b>${esc(o.name||'')}</b><div class="meta">${esc(o.phone||'')}</div></td>
+      <td>${itemsText}</td>
+      <td>${esc(o.voucher||'—')}</td>
+      <td><b>${tien(o.total)}</b></td>
+      <td>
+        <select data-ostatus="${realIdx}" style="border:1px solid var(--line);background:var(--ivory);padding:5px 8px">
+          ${statuses.map(st=>`<option value="${st}" ${(o.status||'pending')===st?'selected':''}>${st}</option>`).join('')}
+        </select>
+      </td>
+      <td><button type="button" class="btn sm danger" data-ocancel="${realIdx}">Hủy</button></td>
+    </tr>`;
+  }).join(''):'<tr><td colspan="7" class="meta">Không có đơn hàng.</td></tr>';
+}
+
+function renderTable(){
+  $('#spBody').innerHTML=products.map(p=>{
+    const imgs=(p.gallery&&p.gallery.length?p.gallery:(p.anh?[p.anh]:[])).slice(0,5);
+    const cols=p.allowColor===false?[]:(p.colors||[]);
+    return `<tr>
+      <td>#${p.id}</td>
+      <td>
+        <div class="mini-thumbs">${imgs.map(u=>`<img src="${esc(u)}" alt="">`).join('')||'<span class="meta">SVG</span>'}</div>
+        <div class="swatch-mini">${p.allowColor===false?'<span class="meta">Khóa chọn màu</span>':cols.map(c=>`<i title="${esc(c.name)}" style="background:${esc(c.hex)}"></i>`).join('')}</div>
+      </td>
+      <td><b>${esc(p.ten)}</b><div class="meta">${(p.gallery||[]).length} ảnh</div></td>
+      <td>${p.nhom==='g2'?'Linen':'Đông 2026'}</td>
+      <td>${tien(p.gia)}</td>
+      <td>${p.ton}</td>
+      <td style="white-space:nowrap">
+        <button type="button" class="btn sm" data-edit="${p.id}">Sửa</button>
+        <button type="button" class="btn sm" data-del="${p.id}">Xóa</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function resetForm(){
+  $('#spId').value='';
+  $('#spForm').reset();
+  $('#spMau').value='#6b1822';
+  $('#spAllowColor').checked=true;
+  colorDraft=PRESET_COLORS.map(x=>({...x}));
+  galleryDraft=[];
+  renderColorChips();
+  renderGalleryDraft();
+  $('#saveStatus').textContent='';
+}
+
+function restore12Samples(){
+  products=DEFAULT_SP.map(x=>({...x,colors:x.colors.map(c=>({...c}))}));
+  saveProducts();
+  resetForm();
+  $('#qaStatus').textContent='Đã khôi phục 12 SP mẫu.';
+}
+
+/* 0. Lưu Hero & Thương hiệu */
+$('#heroImgFile').addEventListener('change',async e=>{
+  const files=e.target.files||[];
+  if(!files.length)return;
+  const [dataUrl]=await readFilesAsDataUrls([files[0]]);
+  if(dataUrl){
+    siteDraft.heroImg=dataUrl;
+    renderHeroForm();
+    $('#heroStatus').textContent='Đã nạp ảnh Hero (bấm Lưu để đồng bộ).';
+  }
+  e.target.value='';
+});
+$('#heroImgUrl').addEventListener('input',e=>{
+  siteDraft.heroImg=safeSrc(e.target.value);
+  const src=safeSrc(siteDraft.heroImg);
+  $('#heroPreview').innerHTML=src
+    ?`<img src="${esc(src)}" alt="Hero preview">`
+    :'<div class="hero-preview-empty">Đang dùng SVG mặc định của Lặng Studio</div>';
+});
+$('#clearHeroImgBtn').addEventListener('click',()=>{
+  siteDraft.heroImg='';
+  saveSite();
+  $('#heroStatus').textContent='Đã xóa ảnh Hero.';
+});
+$('#resetHeroBtn').addEventListener('click',()=>{
+  siteDraft={...DEFAULT_SITE};
+  saveSite();
+  $('#heroStatus').textContent='Đã khôi phục Hero mặc định.';
+});
+$('#heroForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  siteDraft={
+    brand:String($('#siteBrand').value||'').trim()||DEFAULT_SITE.brand,
+    heroEyebrow:String($('#heroEyebrow').value||'').trim(),
+    heroTitle:String($('#heroTitle').value||'').trim()||DEFAULT_SITE.heroTitle,
+    heroSub:String($('#heroSub').value||'').trim(),
+    ctaPrimaryText:String($('#ctaPrimaryText').value||'').trim()||DEFAULT_SITE.ctaPrimaryText,
+    ctaSecondaryText:String($('#ctaSecondaryText').value||'').trim()||DEFAULT_SITE.ctaSecondaryText,
+    heroImg:safeSrc($('#heroImgUrl').value)||siteDraft.heroImg||''
+  };
+  saveSite();
+  $('#heroStatus').textContent='Đã lưu & đồng bộ Hero sang trang chủ.';
+});
+
+/* Mật khẩu Admin (mặc định: 123456) */
+$('#lockForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const val=String($('#passInput').value||'').trim();
+  if(val===getAdminPass()){
+    setLockState(true);
+  }else{
+    $('#lockErr').textContent='Mật khẩu không đúng. Thử lại.';
+    $('#passInput').select();
+  }
+});
+$('#lockBtn').addEventListener('click',()=>setLockState(false));
+$('#changePassBtn').addEventListener('click',()=>{
+  const cur=prompt('Nhập mật khẩu hiện tại:');
+  if(cur===null)return;
+  if(cur.trim()!==getAdminPass()){alert('Mật khẩu hiện tại không đúng.');return;}
+  const next=prompt('Nhập mật khẩu mới (ít nhất 4 ký tự):');
+  if(!next||next.trim().length<4){alert('Mật khẩu mới không hợp lệ.');return;}
+  localStorage.setItem(KAUTH,next.trim());
+  alert('Đã cập nhật mật khẩu Admin.');
+});
+
+/* 1. Thêm sản phẩm nhanh */
+$('#quickAddForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const nextId=products.reduce((m,x)=>Math.max(m,Number(x.id)||0),0)+1;
+  const imgs=[];
+  const u=safeSrc($('#qaUrl').value);
+  if(u)imgs.push(u);
+  if($('#qaFiles').files?.length){
+    const uploaded=await readFilesAsDataUrls($('#qaFiles').files);
+    imgs.push(...uploaded);
+  }
+  const mainColor=$('#qaMau').value||'#6b1822';
+  const item={
+    id:nextId,
+    ten:$('#qaTen').value.trim(),
+    gia:Math.max(0,Number($('#qaGia').value)||0),
+    ton:Math.max(0,Number($('#qaTon').value)||0),
+    nhom:$('#qaNhom').value,
+    kieu:$('#qaKieu').value,
+    mau:mainColor,
+    allowColor:true,
+    colors:[{name:'Màu chủ đạo',hex:mainColor},...PRESET_COLORS.map(x=>({...x}))],
+    daBan:0,
+    danhGia:4.9,
+    gallery:imgs,
+    anh:imgs[0]||''
+  };
+  products.unshift(item);
+  saveProducts();
+  e.target.reset();
+  $('#qaTon').value='10';
+  $('#qaMau').value='#6b1822';
+  $('#qaStatus').textContent=`Đã thêm #${nextId} (${imgs.length} ảnh).`;
+});
+
+$('#restore12Btn').addEventListener('click',restore12Samples);
+$('#resetBtn').addEventListener('click',restore12Samples);
+
+/* Quyền chọn màu */
+$('#addColorBtn').addEventListener('click',()=>{
+  const hex=$('#newColorHex').value||'#6b1822';
+  const name=String($('#newColorName').value||'').trim()||hex;
+  if(!colorDraft.some(c=>c.hex.toLowerCase()===hex.toLowerCase())){
+    colorDraft.push({name,hex});
+  }
+  $('#newColorName').value='';
+  renderColorChips();
+});
+$('#resetColorsBtn').addEventListener('click',()=>{
+  colorDraft=PRESET_COLORS.map(x=>({...x}));
+  renderColorChips();
+});
+
+/* 2. Mã giảm giá */
+$('#voucherForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const code=String($('#vCode').value||'').trim().toUpperCase();
+  if(!code)return;
+  const entry={
+    code,
+    type:$('#vType').value,
+    value:Math.max(0,Number($('#vValue').value)||0),
+    min:Math.max(0,Number($('#vMin').value)||0),
+    active:true
+  };
+  const idx=vouchers.findIndex(v=>v.code.toUpperCase()===code);
+  if(idx>=0)vouchers[idx]=entry; else vouchers.unshift(entry);
+  saveVouchers();
+  e.target.reset();
+  $('#vValue').value='15';
+  $('#vMin').value='0';
+});
+
+/* 3. Lọc & cập nhật đơn hàng */
+$('#orderFilter').addEventListener('change',renderOrders);
+$('#orderBody').addEventListener('change',e=>{
+  const sel=e.target.closest('select[data-ostatus]');if(!sel)return;
+  const idx=+sel.dataset.ostatus;
+  if(!orders[idx])return;
+  orders[idx].status=sel.value;
+  saveOrders();
+});
+
+/* Quản lý bộ nhiều ảnh */
+$('#spFiles').addEventListener('change',async e=>{
+  const uploaded=await readFilesAsDataUrls(e.target.files||[]);
+  if(uploaded.length){galleryDraft.push(...uploaded);renderGalleryDraft();}
+  e.target.value='';
+});
+$('#addUrlBtn').addEventListener('click',()=>{
+  const u=safeSrc($('#spUrlInp').value);
+  if(!u)return;
+  galleryDraft.push(u);
+  $('#spUrlInp').value='';
+  renderGalleryDraft();
+});
+$('#addBulkBtn').addEventListener('click',()=>{
+  const lines=String($('#spUrlsBulk').value||'').split(/\r?\n/).map(safeSrc).filter(Boolean);
+  if(!lines.length)return;
+  galleryDraft.push(...lines);
+  $('#spUrlsBulk').value='';
+  renderGalleryDraft();
+});
+$('#clearGalleryBtn').addEventListener('click',()=>{galleryDraft=[];renderGalleryDraft();});
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.toggleColor){
+    const hex=b.dataset.toggleColor.toLowerCase();
+    const name=b.dataset.colorName||hex;
+    const idx=colorDraft.findIndex(c=>c.hex.toLowerCase()===hex);
+    if(idx>=0)colorDraft.splice(idx,1);
+    else colorDraft.push({name,hex:b.dataset.toggleColor});
+    renderColorChips();
+  }else if(b.dataset.gdel!==undefined){galleryDraft.splice(+b.dataset.gdel,1);renderGalleryDraft();}
+  else if(b.dataset.gmove){
+    const [idx,dir]=b.dataset.gmove.split(',').map(Number);
+    const next=idx+dir;
+    if(next>=0&&next<galleryDraft.length){
+      [galleryDraft[idx],galleryDraft[next]]=[galleryDraft[next],galleryDraft[idx]];
+      renderGalleryDraft();
+    }
+  }else if(b.dataset.edit){
+    const p=products.find(x=>Number(x.id)===Number(b.dataset.edit));
+    if(!p)return;
+    $('#spId').value=p.id;
+    $('#spTen').value=p.ten;
+    $('#spNhom').value=p.nhom||'g1';
+    $('#spGia').value=p.gia;
+    $('#spTon').value=p.ton;
+    $('#spKieu').value=p.kieu||'ao';
+    $('#spMau').value=p.mau||'#6b1822';
+    $('#spAllowColor').checked=p.allowColor!==false;
+    colorDraft=normalizeColors(p.colors);
+    galleryDraft=[...(p.gallery&&p.gallery.length?p.gallery:(p.anh?[p.anh]:[]))];
+    renderColorChips();
+    renderGalleryDraft();
+    $('#editCard').scrollIntoView({behavior:'smooth'});
+  }else if(b.dataset.del){
+    products=products.filter(x=>Number(x.id)!==Number(b.dataset.del));
+    saveProducts();
+  }else if(b.dataset.vtoggle!==undefined){
+    const v=vouchers[+b.dataset.vtoggle];
+    if(v){v.active=v.active===false?true:false;saveVouchers();}
+  }else if(b.dataset.vdel!==undefined){
+    vouchers.splice(+b.dataset.vdel,1);
+    saveVouchers();
+  }else if(b.dataset.ocancel!==undefined){
+    const idx=+b.dataset.ocancel;
+    if(orders[idx]){orders[idx].status='cancelled';saveOrders();}
+  }
+});
+
+$('#spForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const idVal=Number($('#spId').value)||(products.reduce((m,x)=>Math.max(m,Number(x.id)||0),0)+1);
+  const existing=products.find(x=>Number(x.id)===idVal);
+  const cleanGallery=galleryDraft.map(safeSrc).filter(Boolean);
+  const item={
+    id:idVal,
+    ten:$('#spTen').value.trim(),
+    nhom:$('#spNhom').value,
+    gia:Math.max(0,Number($('#spGia').value)||0),
+    ton:Math.max(0,Number($('#spTon').value)||0),
+    kieu:$('#spKieu').value,
+    mau:$('#spMau').value||'#6b1822',
+    allowColor:$('#spAllowColor').checked,
+    colors:normalizeColors(colorDraft),
+    daBan:existing?.daBan||0,
+    danhGia:existing?.danhGia||4.9,
+    gallery:cleanGallery,
+    anh:cleanGallery[0]||''
+  };
+  const idx=products.findIndex(x=>Number(x.id)===idVal);
+  if(idx>=0)products[idx]=item; else products.unshift(item);
+  saveProducts();
+  $('#saveStatus').textContent=`Đã lưu #${idVal} (${cleanGallery.length} ảnh · ${item.allowColor?item.colors.length+' màu':'khóa màu'}).`;
+});
+
+$('#cancelEditBtn').addEventListener('click',resetForm);
+
+window.addEventListener('storage',e=>{
+  if(!e.key||[KP,KO,KV,KS,KR].includes(e.key)){loadAll();renderHeroForm();renderTable();renderVouchers();renderOrders();}
+});
+
+loadAll();
+renderHeroForm();
+renderColorChips();
+renderGalleryDraft();
+renderTable();
+renderVouchers();
+renderOrders();
+bumpSync();
+setLockState(false);
+</script>
+</body>
+</html>

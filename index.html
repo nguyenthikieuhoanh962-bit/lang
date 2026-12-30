@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lặng Studio — Kem Ivory Cổ Điển</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap">
+<style>
+:root{
+  --ivory:#efe8dc;--ivory-soft:#f6f1e7;--ivory-lace:#e6dccb;--bg:#efe8dc;--surface:#f6f1e7;
+  --espresso:#231916;--fg:#1c1513;--mute:#5b4f46;--line:#d4c4ab;--tint:#e5dccb;
+  --crimson:#5e141d;--crimson-bright:#7d1b27;--acc:#a88242;--gold:#825f28;--err:#9f1d2c;
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Be Vietnam Pro',system-ui,sans-serif
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;color-scheme:light}
+body{margin:0;background:var(--ivory);color:var(--fg);font:300 14px/1.75 var(--sans);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:500;line-height:1.12;margin:0}
+.wrap{max-width:1260px;margin:auto;padding-inline:18px}
+
+.note{background:linear-gradient(90deg,#2c1e1a,#581720,#2c1e1a);border-bottom:1px solid #753b43;text-align:center;font-size:12px;letter-spacing:.08em;padding-block:8px;color:#f5ede0}
+header{position:sticky;top:0;background:rgba(244,237,225,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:20}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.logo{font:600 26px var(--serif);letter-spacing:.34em;color:var(--espresso);white-space:nowrap}
+nav{display:flex;gap:24px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+nav a:hover,nav button:hover{color:var(--crimson-bright)}
+nav .nav-link{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.hactions{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;flex-wrap:wrap}
+.pill-btn{border:1px solid var(--line);background:var(--ivory-lace);padding:6px 13px;border-radius:999px;transition:.2s;color:var(--espresso)}
+.pill-btn:hover{border-color:var(--crimson-bright);color:var(--crimson-bright)}
+@media(max-width:820px){nav{display:none}.logo{font-size:20px;letter-spacing:.22em}}
+
+.hero{background:radial-gradient(circle at 82% 20%,#f6f1e7 0%,var(--ivory) 58%,var(--ivory-lace) 100%);border-bottom:1px solid var(--line);padding:46px 0}
+.hero-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}
+@media(max-width:760px){.hero-inner{grid-template-columns:1fr}}
+.eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--crimson)}
+.hero h1{font-size:clamp(38px,5.2vw,64px);margin-top:8px;color:var(--espresso)}
+.hero p{color:var(--mute);max-width:52ch;margin:12px 0 0}
+.hero-card{background:var(--ivory-soft);border:1px solid var(--line);padding:12px;box-shadow:0 16px 34px rgba(35,25,22,.12)}
+.hero-card .pic{aspect-ratio:4/3}
+
+.search-strip{background:var(--ivory-soft);border:1px solid var(--line);padding:14px;margin-top:-24px;position:relative;z-index:2;display:grid;grid-template-columns:1fr auto auto auto;gap:10px;box-shadow:0 10px 24px rgba(35,25,22,.1)}
+@media(max-width:760px){.search-strip{grid-template-columns:1fr}}
+.search-input,.filter-sel,.clear-btn{border:1px solid var(--line);padding:10px 14px;background:var(--ivory)}
+.filter-sel,.clear-btn{background:var(--tint);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.search-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:12px;color:var(--mute)}
+
+section{padding-block:54px 0}
+.head{text-align:center;margin-bottom:24px}
+.head::after{content:"";display:block;width:72px;height:1px;background:linear-gradient(90deg,transparent,var(--crimson),var(--acc),transparent);margin:12px auto 0}
+h2{font-size:clamp(30px,4vw,42px)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 18px}
+@media(max-width:920px){.grid{grid-template-columns:repeat(2,1fr)}}
+.card{background:var(--ivory-soft);border:1px solid var(--line);padding:10px;text-align:center;transition:.24s}
+.card:hover{transform:translateY(-3px);border-color:var(--acc);box-shadow:0 14px 26px rgba(35,25,22,.12)}
+.card button{width:100%}
+.pic{display:block;width:100%;aspect-ratio:3/4;background:var(--ivory-lace);position:relative;overflow:hidden}
+.pic svg,.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;top:10px;left:10px;font-size:11px;padding:3px 9px;background:rgba(246,241,231,.95);color:var(--espresso);border:1px solid var(--line)}
+.badge.out{background:var(--crimson-bright);color:#f5ede0;border-color:var(--crimson-bright)}
+.quick{position:absolute;inset:auto 0 0;background:rgba(246,241,231,.97);color:var(--espresso);border-top:1px solid var(--line);padding:9px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:0;transition:.2s}
+.card button:hover .quick{opacity:1}
+.card h3{font:500 18px/1.35 var(--serif);margin-top:10px}
+.meta{font-size:12px;color:var(--mute)}
+.price{color:var(--crimson);font-weight:500;font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--espresso);padding:10px 22px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-top:14px;transition:.2s;color:var(--espresso);background:var(--ivory-soft)}
+.btn:hover{border-color:var(--crimson-bright);color:var(--crimson-bright)}
+.btn.sm{padding:8px 14px;margin-top:0}
+.btn.solid{background:var(--espresso);border-color:var(--espresso);color:#f5ede0;font-weight:600}
+.btn.solid:hover{background:var(--crimson-bright);border-color:var(--crimson-bright);color:#f5ede0}
+.btn.crimson{background:var(--crimson);border-color:var(--crimson-bright);color:#f5ede0}
+.btn.crimson:hover{background:var(--crimson-bright)}
+
+.contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}
+@media(max-width:820px){.contact-grid{grid-template-columns:1fr}}
+.office-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(max-width:560px){.office-list{grid-template-columns:1fr}}
+.office-card{background:var(--ivory-soft);border:1px solid var(--line);padding:16px}
+.office-card strong{display:block;font-family:var(--serif);font-size:19px;color:var(--crimson);margin-bottom:4px}
+.contact-box{background:var(--ivory-soft);border:1px solid var(--line);padding:20px}
+.field{display:grid;gap:4px;margin-bottom:10px;font-size:12px;color:var(--mute)}
+.field input,.field select,.field textarea{border:1px solid var(--line);background:var(--ivory);padding:10px 12px;color:var(--fg)}
+
+dialog{background:var(--ivory-soft);color:var(--fg);border:1px solid var(--line);padding:24px;width:min(820px,calc(100% - 28px));max-height:92vh;overflow:auto;box-shadow:0 24px 60px rgba(35,25,22,.26)}
+dialog::backdrop{background:rgba(35,25,22,.48);backdrop-filter:blur(4px)}
+dialog#qv,dialog#infoDlg{width:min(1040px,calc(100% - 24px));padding:0;background:var(--ivory-soft)}
+.x{float:right;font-size:24px;line-height:1;color:var(--mute);padding:4px 8px}
+.x:hover{color:var(--crimson-bright)}
+
+.pdp-top{position:sticky;top:0;z-index:5;background:rgba(244,237,225,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pdp-crumb{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pdp-crumb button{text-transform:uppercase;letter-spacing:.14em;color:var(--mute)}
+.pdp-crumb button:hover{color:var(--crimson-bright);text-decoration:underline}
+.info-body{padding:28px;font-size:15px;line-height:1.88}
+.info-body h2{font-size:clamp(30px,3.8vw,42px);color:var(--espresso);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:18px}
+.info-sec{padding-block:16px;border-bottom:1px solid var(--line)}
+.info-sec:last-child{border-bottom:0;padding-bottom:0}
+.info-sec h3{font-size:26px;color:var(--crimson);margin-bottom:6px}
+.info-sec p{margin:0 0 10px}
+.info-sec ul{margin:0;padding-left:20px;display:grid;gap:6px}
+
+.pdp-body{padding:22px}
+.pdp-main{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:start}
+@media(max-width:900px){.pdp-main{grid-template-columns:1fr}}
+.pdp-stage-wrap{position:relative;aspect-ratio:3/4;background:var(--ivory-lace);border:1px solid var(--line);overflow:hidden;cursor:zoom-in}
+.pdp-stage-wrap.zoomed{cursor:zoom-out}
+.pdp-stage{width:100%;height:100%;transition:transform .32s cubic-bezier(.22,.61,.36,1)}
+.pdp-stage-wrap.zoomed .pdp-stage{transform:scale(1.55)}
+.pdp-stage svg,.pdp-stage img{width:100%;height:100%;object-fit:cover;display:block}
+.pdp-arrow{position:absolute;top:50%;transform:translateY(-50%);width:40px;height:40px;background:rgba(246,241,231,.94);border:1px solid var(--line);color:var(--espresso);font-size:18px;display:grid;place-items:center}
+.pdp-arrow.prev{left:12px}.pdp-arrow.next{right:12px}
+.pdp-lb-btn{position:absolute;top:12px;right:12px;background:rgba(246,241,231,.96);border:1px solid var(--line);padding:6px 11px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--espresso)}
+.pdp-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;margin-top:12px}
+.pdp-thumb{aspect-ratio:3/4;border:1px solid var(--line);background:var(--ivory);overflow:hidden;opacity:.78}
+.pdp-thumb[aria-current="true"]{opacity:1;border-color:var(--espresso)}
+.pdp-thumb svg,.pdp-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.pdp-meta-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}
+.pdp-sku{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.pdp-title{font-size:clamp(28px,3.2vw,38px);font-style:italic;color:var(--espresso)}
+.pdp-price{font-size:26px;font-weight:500;color:var(--crimson);font-variant-numeric:tabular-nums;margin-top:10px}
+.pdp-label{display:block;font-size:12px;color:var(--mute);margin:16px 0 8px}
+.pdp-colors{display:flex;flex-wrap:wrap;gap:8px}
+.color-opt{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border:1px solid var(--line);background:var(--ivory-soft);border-radius:999px;font-size:12px}
+.color-opt[aria-pressed="true"]{border-color:var(--crimson);background:var(--ivory-lace);font-weight:500}
+.color-swatch{width:14px;height:14px;border-radius:50%;border:1px solid rgba(35,25,22,.35)}
+.pdp-sizes{display:flex;flex-wrap:wrap;gap:8px}
+.pdp-sizes button{min-width:48px;height:38px;padding:0 12px;border:1px solid var(--line);background:var(--ivory-soft);font-size:12px}
+.pdp-sizes button[aria-pressed="true"]{border-color:var(--espresso);background:var(--espresso);color:#f5ede0;font-weight:600}
+.stock-line{margin-top:14px;font-size:12px;font-weight:500;color:var(--crimson)}
+.stock-line.out{color:var(--err)}
+.pdp-cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:stretch}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--line);background:var(--ivory-soft);height:46px}
+.stepper button{width:38px;height:100%;font-size:16px}
+.stepper span{min-width:34px;text-align:center}
+.pdp-cta-row .btn{margin-top:0;height:46px;flex:1;min-width:150px;border-radius:999px}
+.pdp-cta-row .btn.buy-now{flex:0 0 auto;padding-inline:22px}
+.policy-card{margin-top:18px;padding:20px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,var(--ivory-soft),var(--ivory-lace))}
+.policy-heading{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--crimson)}
+.hotline-num{font-size:20px;font-weight:600;color:var(--espresso);margin-top:6px}
+.policy-list{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);display:grid;gap:10px;font-size:13px;color:var(--mute)}
+.pdp-tabs-wrap{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
+.pdp-tablist{display:flex;gap:24px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.pdp-tablist button{padding-bottom:12px;font-size:13px;color:var(--mute);border-bottom:2.5px solid transparent}
+.pdp-tablist button[aria-selected="true"]{color:var(--crimson-bright);border-bottom-color:var(--crimson-bright);font-weight:600}
+.pdp-tabpanel{padding-top:18px;font-size:13px}
+.pdp-spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+@media(max-width:640px){.pdp-spec-grid{grid-template-columns:1fr}}
+.pdp-spec-item{background:var(--ivory);border:1px solid var(--line);padding:10px 12px}
+.pdp-spec-item strong{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.pdp-table-wrap{overflow:auto;margin:12px 0}
+.pdp-table{width:100%;border-collapse:collapse;font-size:12px;background:var(--ivory)}
+.pdp-table th,.pdp-table td{border:1px solid var(--line);padding:7px 9px;text-align:left}
+.pdp-table th{background:var(--tint);color:var(--espresso);font-weight:600}
+.pdp-steps{margin:10px 0;padding-left:20px;display:grid;gap:7px}
+.pdp-note-box{margin-top:12px;padding:11px 14px;background:var(--ivory-lace);border-left:3px solid var(--crimson);font-size:12px;color:var(--espresso)}
+.cmt-card{border:1px solid var(--line);background:var(--ivory);padding:12px 14px;margin-top:10px;font-size:12px}
+.pdp-related{margin-top:32px;border-top:1px solid var(--line);padding-top:20px}
+.pdp-related-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
+@media(max-width:820px){.pdp-related-grid{grid-template-columns:repeat(2,1fr)}}
+.rel-card{border:1px solid var(--line);background:var(--ivory-soft);padding:8px;text-align:left}
+.rel-card .pic{aspect-ratio:3/4}
+.rel-card h4{font-size:15px;margin-top:8px}
+dialog#lightbox{width:min(760px,calc(100% - 24px));background:var(--ivory-soft);text-align:center}
+dialog#lightbox img,dialog#lightbox svg{max-height:74vh;width:auto;max-width:100%;margin:12px auto;display:block}
+.line{display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding-block:10px;clear:both}
+.line div{flex:1;min-width:0}
+.qty button{width:28px;height:28px;border:1px solid var(--line)}
+.total{display:flex;justify-content:space-between;margin-top:10px;font-weight:500;color:var(--crimson)}
+.checkout-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;clear:both;padding-top:8px}
+@media(max-width:680px){.checkout-grid{grid-template-columns:1fr}}
+.order-item{border:1px solid var(--line);padding:12px;margin-bottom:10px;background:var(--tint)}
+footer{margin-top:64px;background:#261a16;border-top:1px solid #4d352e;color:var(--ivory-lace);padding-block:30px 110px;font-size:13px}
+.admin-link-subtle{opacity:.55;font-size:12px}
+.admin-link-subtle:hover{opacity:1;text-decoration:underline}
+
+.fab-dock{position:fixed;right:20px;bottom:22px;z-index:35;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.fab-stack{display:flex;flex-direction:column;gap:10px;align-items:center}
+.fab-btn{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--ivory-soft);color:var(--espresso);box-shadow:0 10px 24px rgba(35,25,22,.18);transition:transform .2s,border-color .2s,background .2s}
+.fab-btn:hover{transform:translateY(-2px);border-color:var(--crimson-bright);color:var(--crimson-bright)}
+.fab-btn.zalo{background:#ffffff;border-color:#c6dcf7;color:#0068ff;font:700 12px/1 var(--sans);letter-spacing:-.02em}
+.fab-btn.chat{width:54px;height:54px;background:var(--crimson);border-color:var(--crimson-bright);color:#f5ede0;box-shadow:0 14px 28px rgba(94,20,29,.34)}
+.fab-btn.chat:hover{background:var(--crimson-bright);color:#f5ede0}
+.fab-btn svg{width:22px;height:22px;display:block}
+@media(max-width:600px){.fab-dock{right:14px;bottom:16px;gap:10px}.fab-btn{width:42px;height:42px}.fab-btn.chat{width:50px;height:50px}}
+</style>
+</head>
+<body>
+<div class="note" id="promoBar">Lặng Studio · Di sản, Nhung &amp; Kem Ivory</div>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" id="brandLogo">LẶNG</a>
+    <nav>
+      <a href="#dong">Đông 2026</a>
+      <a href="#linen">Linen</a>
+      <button type="button" class="nav-link" data-open-info="about">Giới thiệu</button>
+      <button type="button" class="nav-link" data-open-info="contact">Liên hệ</button>
+    </nav>
+    <div class="hactions">
+      <button class="pill-btn" id="syncNowBtn" type="button">Đồng bộ</button>
+      <button class="pill-btn" id="ordersBtn" type="button">Đơn (<span id="orderCount">0</span>)</button>
+      <button class="pill-btn" id="cartBtn" type="button">Giỏ (<span id="count">0</span>)</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" style="padding-top:40px">
+    <div class="wrap hero-inner">
+      <div>
+        <div class="eyebrow">Atelier Classique · Kem Ivory 2026</div>
+        <h1 id="heroTitle">Vẻ đẹp quý phái trong từng đường cắt</h1>
+        <p id="heroSub">Phom dáng cổ điển, chất liệu bền vững, đồng bộ trực tiếp từ hệ thống quản trị.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn solid" href="#dong">Khám phá bộ sưu tập</a>
+          <button class="btn" type="button" data-open-info="about">Về Lặng Studio</button>
+        </div>
+      </div>
+      <div class="hero-card"><span class="pic" id="heroPic"></span></div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="search-strip" role="search">
+      <input class="search-input" id="searchInp" type="search" placeholder="Tìm sản phẩm theo tên, mã #ID...">
+      <select class="filter-sel" id="groupSel"><option value="all">Tất cả BST</option><option value="g1">Đông 2026</option><option value="g2">Linen</option></select>
+      <select class="filter-sel" id="stockSel"><option value="all">Mọi tồn kho</option><option value="in">Còn hàng</option><option value="out">Hết hàng</option></select>
+      <button class="clear-btn" id="clearSearch" type="button">Xóa lọc</button>
+    </div>
+    <div class="search-meta">
+      <span id="searchCount">0 sản phẩm</span>
+      <span id="syncStatus">Kiểm tra kết nối...</span>
+    </div>
+
+    <section id="dong"><div class="head"><h2>Đông 2026: Sương Sớm</h2></div><div class="grid" id="g1"></div></section>
+    <section id="linen"><div class="head"><h2>Linen Ngày Nắng</h2></div><div class="grid" id="g2"></div></section>
+
+    <section id="lienhe">
+      <div class="head"><h2>Liên hệ</h2><p class="meta">Trụ sở, chi nhánh và gửi yêu cầu tư vấn</p></div>
+      <div class="contact-grid">
+        <div class="office-list">
+          <div class="office-card"><strong>Cửa hàng chính</strong><div class="meta">37 Tôn Đức Thắng, P. Bến Nghé, Q.1, TP.HCM<br>ĐT: 038.618.9420</div></div>
+          <div class="office-card"><strong>Văn phòng Hà Nội</strong><div class="meta">4 Dã Tượng, P. Cửa Nam, Hoàn Kiếm, Hà Nội<br>ĐT: (024) 3942 8629</div></div>
+          <div class="office-card"><strong>Văn phòng Đà Nẵng</strong><div class="meta">271 Nguyễn Văn Linh, P. Thanh Khê, Đà Nẵng<br>ĐT: (0236) 384 3061</div></div>
+          <div class="office-card"><strong>CSKH &amp; Mạng xã hội</strong><div class="meta">Email: hello@langstudio.vn<br><button type="button" data-open-info="contact" style="color:var(--gold);text-decoration:underline">Xem đầy đủ &amp; chính sách →</button></div></div>
+        </div>
+        <form class="contact-box" id="quickContactForm">
+          <label class="field">Họ và tên<input name="name" required></label>
+          <label class="field">Email / SĐT<input name="contact" required></label>
+          <label class="field">Nội dung<textarea name="message" rows="3" required></textarea></label>
+          <button class="btn crimson sm" type="submit">Gửi liên hệ</button>
+          <span class="meta" id="quickContactMsg" style="margin-left:10px"></span>
+        </form>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer><div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
+  <span>Lặng Studio · Phom dáng cổ điển, chất liệu bền vững.</span>
+  <span><button type="button" data-open-info="about" style="text-decoration:underline">Giới thiệu</button> · <button type="button" data-open-info="contact" style="text-decoration:underline">Liên hệ</button> · <a class="admin-link-subtle" href="./admin.html">Quản trị</a></span>
+</div></footer>
+
+<aside class="fab-dock" aria-label="Liên hệ nhanh">
+  <div class="fab-stack">
+    <a class="fab-btn" href="tel:0386189420" title="Gọi hotline 038.618.9420" aria-label="Gọi hotline">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    </a>
+    <a class="fab-btn zalo" href="https://zalo.me/0386189420" target="_blank" rel="noopener noreferrer" title="Chat Zalo Lặng Studio" aria-label="Chat Zalo">Zalo</a>
+    <a class="fab-btn" href="#lienhe" title="Địa chỉ &amp; chi nhánh" aria-label="Địa chỉ và chi nhánh">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    </a>
+  </div>
+  <button class="fab-btn chat" type="button" data-open-info="contact" title="Tư vấn &amp; liên hệ" aria-label="Tư vấn và liên hệ">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.15 2 11.27c0 2.91 1.44 5.51 3.7 7.21V22l3.39-1.86c.93.26 1.9.4 2.91.4 5.52 0 10-4.15 10-9.27S17.52 2 12 2zm1 12.48-2.54-2.71-4.96 2.71 5.46-5.8 2.6 2.71 4.9-2.71-5.5 5.8z"/></svg>
+  </button>
+</aside>
+
+<dialog id="infoDlg"></dialog>
+<dialog id="qv"></dialog>
+<dialog id="lightbox"><button class="x" data-close>×</button><div id="lbBody"></div></dialog>
+<dialog id="cart"></dialog>
+<dialog id="checkout"></dialog>
+<dialog id="ordersDlg"></dialog>
+
+<script>
+const KP='lang_studio_v2_products',KO='lang_studio_v2_orders',KV='lang_studio_v2_vouchers',KT='lang_studio_v2_ping',KC='lang_studio_v2_cart',KR='lang_studio_v2_rev',KM='lang_studio_v2_messages',KS='lang_studio_v2_site';
+const KCMT='lang_studio_v2_comments';
+const SYNC_KEYS=[KP,KO,KV,KT,KR,KM,KS];
+
+const PRESET_COLORS=[
+  {name:'Kem Ivory',hex:'#e6dccb'},
+  {name:'Đỏ rượu Oxblood',hex:'#5e141d'},
+  {name:'Nâu Espresso',hex:'#231916'},
+  {name:'Vàng cổ',hex:'#a88242'},
+  {name:'Đen Obsidian',hex:'#1c1513'}
+];
+
+const DEFAULT_SP=[
+ {id:1,ten:'Áo blazer nhung Sương',gia:2450000,ton:8,daBan:42,danhGia:4.9,kieu:'ao',mau:'#5e141d',nhom:'g1',anh:'',gallery:[],allowColor:true,colors:[...PRESET_COLORS]},
+ {id:2,ten:'Đầm ren Hạ Vy',gia:2890000,ton:5,daBan:31,danhGia:4.8,kieu:'dam',mau:'#231916',nhom:'g1',anh:'',gallery:[],allowColor:true,colors:[...PRESET_COLORS]},
+ {id:3,ten:'Áo măng tô Đà Lạt',gia:3600000,ton:3,daBan:54,danhGia:5.0,kieu:'khoac',mau:'#825f28',nhom:'g1',anh:'',gallery:[],allowColor:true,colors:[...PRESET_COLORS]},
+ {id:4,ten:'Chân váy bút chì Mây',gia:1250000,ton:12,daBan:27,danhGia:4.7,kieu:'vay',mau:'#3b231d',nhom:'g1',anh:'',gallery:[],allowColor:true,colors:[...PRESET_COLORS]},
+ {id:5,ten:'Áo sơ mi nơ cổ An',gia:1150000,ton:9,daBan:63,danhGia:4.9,kieu:'ao',mau:'#dea0b9',nhom:'g1',anh:'',gallery:[],allowColor:true,colors:[{name:'Hồng pastel',hex:'#dea0b9',image:''},{name:'Kem Ivory',hex:'#f5efe6',image:''}]},
+ {id:6,ten:'Quần ống rộng Khói',gia:1390000,ton:6,daBan:38,danhGia:4.8,kieu:'quan',mau:'#231916',nhom:'g1',anh:'',gallery:[],allowColor:true,colors:[...PRESET_COLORS]},
+ {id:7,ten:'Đầm nhung Đêm Đông',gia:14000000,ton:3,daBan:19,danhGia:4.9,kieu:'dam',mau:'#1c1513',nhom:'g1',anh:'',gallery:[],allowColor:true,colors:[...PRESET_COLORS]},
+ {id:8,ten:'Áo khoác dạ Lam',gia:2980000,ton:0,daBan:45,danhGia:4.8,kieu:'khoac',mau:'#581720',nhom:'g1',anh:'',gallery:[],allowColor:true,colors:[...PRESET_COLORS]},
+ {id:9,ten:'Sơ mi linen Cát',gia:890000,ton:15,daBan:81,danhGia:4.9,kieu:'ao',mau:'#a88242',nhom:'g2',anh:'',gallery:[],allowColor:true,colors:[...PRESET_COLORS]},
+ {id:10,ten:'Đầm linen Nắng',gia:1490000,ton:7,daBan:52,danhGia:4.8,kieu:'dam',mau:'#5e141d',nhom:'g2',anh:'',gallery:[],allowColor:true,colors:[...PRESET_COLORS]},
+ {id:11,ten:'Quần linen Gió',gia:950000,ton:11,daBan:34,danhGia:4.7,kieu:'quan',mau:'#3b231d',nhom:'g2',anh:'',gallery:[],allowColor:true,colors:[...PRESET_COLORS]},
+ {id:12,ten:'Chân váy linen Trà',gia:850000,ton:4,daBan:29,danhGia:4.8,kieu:'vay',mau:'#825f28',nhom:'g2',anh:'',gallery:[],allowColor:true,colors:[...PRESET_COLORS]}
+];
+const DEFAULT_VOU=[{code:'MOCLAN10',type:'percent',value:10,min:0,active:true},{code:'FREESHIP',type:'freeship',value:0,min:0,active:true}];
+const DEFAULT_SITE={brand:'LẶNG',heroTitle:'Vẻ đẹp quý phái trong từng đường cắt',heroSub:'Phom dáng cổ điển, chất liệu bền vững, đồng bộ trực tiếp từ hệ thống quản trị.',heroImg:''};
+const HINH={
+ ao:'M110 90L135 80Q150 98 165 80L190 90L228 200L205 210L188 160L194 265H106L112 160L95 210L72 200Z',
+ khoac:'M112 85L138 75L150 120L162 75L188 85L222 230L200 237L186 165L204 345H96L114 165L100 237L78 230Z',
+ dam:'M125 80Q150 105 175 80L183 160L225 355H75L117 160Z',
+ vay:'M115 130H185L200 310H100Z',
+ quan:'M112 95H188L210 355H165L150 180L135 355H90Z'
+};
+
+const $=s=>document.querySelector(s);
+const tien=n=>Number(n||0).toLocaleString('vi-VN')+'₫';
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let ch=null;try{ch=new BroadcastChannel('lang_studio_v2_channel')}catch(e){}
+function safeSet(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
+function bumpRev(){const r=String(Date.now());safeSet(KR,r);return r}
+function broadcastSync(){const r=bumpRev();try{ch&&ch.postMessage({type:'sync',rev:r})}catch(e){}}
+function extractSrc(val){if(!val)return '';if(typeof val==='string')return val.trim();if(typeof val==='object')return String(val.src||val.url||val.dataUrl||val.data||val.image||'').trim();return ''}
+function safeImgSrc(raw){const s=extractSrc(raw);if(!s)return '';if(/^(https?:\/\/|data:image\/|blob:|\.?\/)/i.test(s))return s;if(/^[a-z0-9_\-./]+\.(png|jpe?g|webp|gif|avif)(\?.*)?$/i.test(s))return s;return ''}
+function collectGallery(p){const rawList=[];const pushMany=v=>{if(!v)return;Array.isArray(v)?v.forEach(x=>rawList.push(x)):rawList.push(v)};pushMany(p?.gallery);pushMany(p?.images);pushMany(p?.photos);pushMany(p?.anhPhu);pushMany(p?.anh);pushMany(p?.image);const out=[],seen=new Set();for(const item of rawList){const src=safeImgSrc(item);if(!src||seen.has(src))continue;seen.add(src);out.push(src)}return out}
+function normalizeColors(raw,fallbackHex){if(!Array.isArray(raw)||!raw.length)return [{name:'Màu chủ đạo',hex:fallbackHex||'#5e141d'},...PRESET_COLORS];return raw.map(c=>({name:String(c?.name||'Màu').trim()||'Màu',hex:/^#[0-9a-fA-F]{6}$/.test(String(c?.hex||''))?c.hex:(fallbackHex||'#5e141d'),image:safeImgSrc(c?.image||c?.img||c?.src||c?.anh||'')}))}
+function normalizeProduct(p,i){const base=DEFAULT_SP[i%DEFAULT_SP.length];const gallery=collectGallery(p);const mau=p?.mau??p?.color??base.mau??'#5e141d';return{...base,...(p||{}),id:Number(p?.id??(i+1)),ten:String(p?.ten??p?.name??base.ten),gia:Math.max(0,Number(p?.gia??p?.price??0)||0),ton:Math.max(0,Number(p?.ton??p?.stock??0)||0),daBan:Math.max(0,Number(p?.daBan??p?.sold??0)||0),danhGia:Number(p?.danhGia??p?.rating??4.8)||4.8,kieu:p?.kieu??p?.kind??'ao',mau,allowColor:p?.allowColor!==false,colors:normalizeColors(p?.colors,mau),colorImages:(p?.colorImages&&typeof p.colorImages==='object')?p.colorImages:{},nhom:p?.nhom==='g2'?'g2':'g1',anh:gallery[0]||'',gallery}}
+function docSP(){try{const raw=localStorage.getItem(KP);if(raw===null)return null;const arr=JSON.parse(raw);return Array.isArray(arr)?arr.map(normalizeProduct):[]}catch(e){return null}}
+function luuSP(list){safeSet(KP,JSON.stringify(list.map(normalizeProduct)));broadcastSync()}
+function docVou(){try{const raw=localStorage.getItem(KV);if(raw===null)return null;const arr=JSON.parse(raw);return Array.isArray(arr)?arr:[]}catch(e){return null}}
+function docDon(){try{const arr=JSON.parse(localStorage.getItem(KO)||'[]');return Array.isArray(arr)?arr:[]}catch(e){return[]}}
+function luuDon(list){safeSet(KO,JSON.stringify(list));broadcastSync();$('#orderCount').textContent=list.length}
+function docSite(){try{const s=JSON.parse(localStorage.getItem(KS)||'{}');return{...DEFAULT_SITE,...s,heroImg:safeImgSrc(s.heroImg||s.heroImage||s.banner)}}catch(e){return{...DEFAULT_SITE}}}
+function docComments(pid){try{const map=JSON.parse(localStorage.getItem(KCMT)||'{}');if(Array.isArray(map[pid]))return map[pid]}catch(e){}return[{author:'Khánh Linh',date:'19/12/2026',text:'Phom dáng cổ điển rất tôn dáng, chất liệu giữ nếp đẹp.'},{author:'Thu Hà',date:'22/12/2026',text:'Tông kem ivory phối đỏ trầm sang trọng, giao hàng đúng hẹn.'}]}
+function luuComments(pid,list){try{const map=JSON.parse(localStorage.getItem(KCMT)||'{}');map[pid]=list;safeSet(KCMT,JSON.stringify(map))}catch(e){}}
+
+const ANGLES=['front','back','detail','editorial','cutout'];
+function getProductMediaList(p,activeColorName){
+  const colors=normalizeColors(p.colors,p.mau);
+  const cIdx=activeColorName?colors.findIndex(c=>c.name===activeColorName):-1;
+  const activeColor=cIdx>=0?colors[cIdx]:colors[0];
+  const specificSrc=safeImgSrc(activeColor?.image||p?.colorImages?.[activeColor?.name]||p?.colorImages?.[activeColor?.hex]||'');
+  if(specificSrc){const rest=collectGallery(p).filter(s=>s!==specificSrc);return [specificSrc,...rest].map((src,idx)=>({kind:'img',src,label:idx===0?`Màu ${activeColor.name}`:`Ảnh #${idx+1}`,cutout:false}))}
+  const g=collectGallery(p);
+  if(g.length){const list=cIdx>=0&&cIdx<g.length?[g[cIdx],...g.filter((_,i)=>i!==cIdx)]:g;return list.map((src,idx)=>({kind:'img',src,label:idx===0?`Màu ${activeColor.name}`:`Ảnh #${idx+1}`,cutout:idx===list.length-1&&list.length>=2}))}
+  return ANGLES.map((angle,idx)=>({kind:'svg',angle,hex:activeColor?.hex||p.mau||'#5e141d',label:angle==='cutout'?'Ảnh cuối':'Góc #'+(idx+1),cutout:angle==='cutout'}))
+}
+function anhAngle(p,angleIdxOrName,badge,activeColorName){
+  const b=badge?`<span class="badge ${p.ton<=0?'out':''}">${p.ton<=0?'Hết hàng':'Còn '+p.ton}</span>`:'';
+  const mediaList=getProductMediaList(p,activeColorName);
+  const idx=typeof angleIdxOrName==='number'?((angleIdxOrName%mediaList.length)+mediaList.length)%mediaList.length:0;
+  const chosen=mediaList[idx];
+  if(chosen&&chosen.kind==='img')return `<img src="${esc(chosen.src)}" alt="${esc(p.ten)}" loading="lazy">${b}`;
+  const angle=chosen?.angle||(typeof angleIdxOrName==='string'?angleIdxOrName:ANGLES[idx%ANGLES.length]);
+  const path=HINH[p.kieu]||HINH.ao;const isWhite=angle==='cutout';const fill=isWhite?'#231916':esc(chosen?.hex||p.mau||'#5e141d');
+  const transform=angle==='back'?'translate(300,0) scale(-1,1)':angle==='detail'?'translate(-95,-90) scale(1.62)':isWhite?'translate(0,18) scale(0.96)':'';
+  return `<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid meet"><rect width="300" height="400" fill="${isWhite?'#e6dccb':'#efe8dc'}"/><g transform="${transform}">${!isWhite?`<circle cx="150" cy="64" r="15" fill="#dfb99a"/>`:''}<path d="${path}" fill="${fill}" stroke="#231916" stroke-opacity=".3" stroke-width="1.2"/></g></svg>${b}`;
+}
+const anh=(p,badge)=>anhAngle(p,0,badge);
+
+function openInfoModal(kind){
+  const dlg=$('#infoDlg');
+  if(kind==='about'){
+    dlg.innerHTML=`
+      <div class="pdp-top">
+        <div class="pdp-crumb"><button type="button" data-close>Trang chủ</button><span>/</span><span style="color:var(--gold)">Giới thiệu thương hiệu</span></div>
+        <button class="x" data-close>×</button>
+      </div>
+      <div class="info-body">
+        <h2>Giới thiệu về Lặng Studio</h2>
+        <div class="info-sec"><h3>Câu chuyện thương hiệu</h3><p>Lặng Studio không chỉ là một thương hiệu thời trang cao cấp. Đó là không gian bắt đầu từ sự tĩnh thức — nơi vẻ đẹp không chỉ nằm ở lớp bề mặt, mà phản chiếu sự điềm tĩnh, chiều sâu thẩm mỹ và nội lực bền bỉ của người phụ nữ hiện đại.</p><p>Khởi nguồn từ xưởng may nhỏ ở TP.HCM, chúng tôi chọn đi chậm lại giữa nhịp sống vội vã của thời trang nhanh, chăm chút từng đường cắt, độ rủ vải và sắc độ Kem Ivory cổ điển.</p></div>
+        <div class="info-sec"><h3>Triết lý thời trang</h3><p>“Mặc ít hơn, chọn kỹ hơn, giữ gìn lâu hơn.” Mỗi thiết kế hướng tới tính ứng dụng cao, dễ phối hợp qua nhiều mùa mà vẫn giữ được nét sang trọng tiết chế.</p></div>
+        <div class="info-sec"><h3>Giá trị cốt lõi</h3><ul><li><b>Chất liệu bền vững:</b> Linen tự nhiên, Triacetate, Wool và Viscose chọn lọc.</li><li><b>May đo tinh xảo:</b> Size chuẩn XS–L và tùy chỉnh số đo cá nhân.</li><li><b>Minh bạch dịch vụ:</b> Tồn kho, thông số và đổi trả rõ ràng.</li></ul></div>
+        <div class="info-sec"><h3>Phong cách thiết kế</h3><p>Classic Feminine &amp; Quiet Luxury — kết hợp phom dáng cổ điển với bảng màu Kem Ivory, Hồng pastel, Nâu Espresso, Vàng cổ và Đỏ rượu Oxblood.</p></div>
+      </div>`;
+  }else{
+    dlg.innerHTML=`
+      <div class="pdp-top">
+        <div class="pdp-crumb"><button type="button" data-close>Trang chủ</button><span>/</span><span style="color:var(--gold)">Liên hệ &amp; Chính sách</span></div>
+        <button class="x" data-close>×</button>
+      </div>
+      <div class="info-body">
+        <h2>Liên hệ &amp; Chính sách Lặng Studio</h2>
+        <div class="info-sec"><h3>Cửa hàng &amp; Văn phòng</h3><ul><li><b>TP.HCM:</b> 37 Tôn Đức Thắng, P. Bến Nghé, Q.1 · 038.618.9420</li><li><b>Hà Nội:</b> 4 Dã Tượng, P. Cửa Nam, Hoàn Kiếm · (024) 3942 8629</li><li><b>Đà Nẵng:</b> 271 Nguyễn Văn Linh, P. Thanh Khê · (0236) 384 3061</li><li><b>Email:</b> hello@langstudio.vn</li></ul></div>
+        <div class="info-sec"><h3>Vận chuyển &amp; Đổi trả</h3><ul><li><b>Vận chuyển:</b> Miễn phí đơn từ 1.500.000₫ (hoặc mã FREESHIP), dưới mức này 35.000₫.</li><li><b>Đổi trả:</b> Trong 48 giờ kể từ khi nhận hàng (còn tem mác, hóa đơn, chưa giặt ủi).</li></ul></div>
+      </div>`;
+  }
+  if(!dlg.open)dlg.showModal();
+  dlg.scrollTop=0;
+}
+
+let SP=[],VOU=[],gio=[],voucher='',lastRev='',lastRaw='';
+try{const d=JSON.parse(localStorage.getItem(KC)||'[]');if(Array.isArray(d))gio=d.filter(x=>x&&x.sl>0)}catch(e){}
+function luuGio(){safeSet(KC,JSON.stringify(gio));$('#count').textContent=gio.reduce((s,x)=>s+x.sl,0)}
+const timSP=id=>SP.find(p=>Number(p.id)===Number(id));
+
+function veTrang(){
+  if(localStorage.getItem(KP)===null)luuSP(DEFAULT_SP);
+  SP=docSP()||DEFAULT_SP.map(x=>({...x}));window.SP=SP;
+  if(localStorage.getItem(KV)===null)safeSet(KV,JSON.stringify(DEFAULT_VOU));
+  VOU=docVou()||DEFAULT_VOU.map(x=>({...x}));
+  const site=docSite();
+  $('#brandLogo').textContent=site.brand||'LẶNG';$('#heroTitle').textContent=site.heroTitle||DEFAULT_SITE.heroTitle;$('#heroSub').textContent=site.heroSub||DEFAULT_SITE.heroSub;
+  const heroSrc=safeImgSrc(site.heroImg);const fallbackHero=timSP(7)||timSP(3)||SP[0];
+  $('#heroPic').innerHTML=heroSrc?`<img src="${esc(heroSrc)}" alt="Hero">`:anhAngle(fallbackHero,'editorial',false);
+  gio=gio.filter(x=>Boolean(timSP(x.id)));luuGio();
+  const activeV=VOU.filter(v=>v.active!==false);
+  $('#promoBar').innerHTML=esc(site.brand||'Lặng Studio')+' · Ưu đãi: '+(activeV.map(v=>`<b>${esc(v.code)}</b>`).join(' · ')||'Chưa có');
+  const q=($('#searchInp').value||'').trim().toLowerCase().replace(/^#/,'');const gSel=$('#groupSel').value,sSel=$('#stockSel').value;
+  const filtered=SP.filter(p=>(!q||p.ten.toLowerCase().includes(q)||String(p.id)===q)&&(gSel==='all'||p.nhom===gSel)&&(sSel==='all'||(sSel==='in'?p.ton>0:p.ton<=0)));
+  ['g1','g2'].forEach(g=>{
+    const items=filtered.filter(p=>p.nhom===g);
+    $('#'+g).closest('section').hidden=(gSel!=='all'&&gSel!==g)||(!items.length&&Boolean(q||sSel!=='all'));
+    $('#'+g).innerHTML=items.length?items.map(p=>`<div class="card"><button data-qv="${p.id}"><span class="pic">${anh(p,true)}<span class="quick">Xem chi tiết</span></span><h3>${esc(p.ten)}</h3><div class="meta">#${p.id} · ★ ${(p.danhGia||4.8).toFixed(1)} · Đã bán ${p.daBan||0}</div><span class="price">${tien(p.gia)}</span></button></div>`).join(''):'<p class="meta">Không có sản phẩm khớp.</p>';
+  });
+  $('#searchCount').textContent=`Hiển thị ${filtered.length}/${SP.length} SP`;
+  $('#syncStatus').textContent='Sẵn sàng';
+  $('#orderCount').textContent=docDon().length;
+}
+
+let dang=null,co='M',mauChon='',pdpAngle=0,pdpQty=1,pdpTab='info',pdpZoom=false;
+function renderPdpTabContent(){
+  const el=$('#pdpTabPanel');if(!el||!dang)return;
+  const kindMeta={
+    ao:{label:'Áo',fabric:'Lụa/Viscose hoặc Linen chọn lọc, bề mặt mềm, giữ phom cổ áo',care:'Giặt khô hoặc giặt tay nhẹ nước mát, phơi ngang trên giá, ủi hơi ở nhiệt độ thấp.'},
+    khoac:{label:'Áo khoác',fabric:'Dạ/Nhung dày dặn, có lớp lót trong hỗ trợ giữ nhiệt và đứng vai',care:'Ưu tiên giặt khô chuyên dụng, treo bằng móc bản to, không ngâm nước hoặc vắt xoắn.'},
+    dam:{label:'Đầm',fabric:'Vải rủ nhẹ có lót mịn, đường may giấu chỉ, tôn dáng tự nhiên',care:'Giặt tay nhẹ nhàng hoặc giặt khô, ủi mặt trái, tránh tiếp xúc trực tiếp với nước hoa.'},
+    vay:{label:'Chân váy',fabric:'Cạp đứng phom, độ dài cân đối, dễ phối sơ mi hoặc blazer',care:'Giặt tay/giặt khô theo nhãn, cài khóa kéo trước khi giặt, ủi hơi nhẹ ở cạp và thân.'},
+    quan:{label:'Quần',fabric:'Ống suông/rộng có xếp ly, hạn chế nhăn khi ngồi lâu',care:'Giặt mặt trái, ủi theo đường ly dọc, treo kẹp để giữ nếp ống quần.'}
+  };
+  const km=kindMeta[dang.kieu]||kindMeta.ao;
+  const colors=normalizeColors(dang.colors,dang.mau);
+  const colorLabel=dang.allowColor===false?'Khóa chọn màu (màu chủ đạo)':colors.map(c=>c.name).join(', ');
+  const bstLabel=dang.nhom==='g2'?'Linen Ngày Nắng (g2)':'Đông 2026: Sương Sớm (g1)';
+  const activeV=VOU.filter(v=>v.active!==false).map(v=>v.code);
+
+  if(pdpTab==='info'){
+    el.innerHTML=`
+      <div class="pdp-spec-grid">
+        <div class="pdp-spec-item"><strong>Mã SKU</strong>LS-${String(dang.id).padStart(4,'0')} · ${esc(bstLabel)}</div>
+        <div class="pdp-spec-item"><strong>Kiểu dáng &amp; Tình trạng</strong>${esc(km.label)} · ${dang.ton>0?'Còn '+dang.ton+' SP':'Hết hàng'}</div>
+        <div class="pdp-spec-item"><strong>Chất liệu</strong>${esc(km.fabric)}</div>
+        <div class="pdp-spec-item"><strong>Bảng màu áp dụng</strong>${esc(colorLabel)}</div>
+      </div>
+      <div class="pdp-table-wrap">
+        <table class="pdp-table">
+          <thead><tr><th>Size</th><th>Cân nặng gợi ý</th><th>Ngực (cm)</th><th>Eo (cm)</th><th>Mông (cm)</th></tr></thead>
+          <tbody>
+            <tr><td><b>XS</b></td><td>42 – 47 kg</td><td>78 – 82</td><td>60 – 64</td><td>84 – 88</td></tr>
+            <tr><td><b>S</b></td><td>47 – 52 kg</td><td>82 – 86</td><td>64 – 68</td><td>88 – 92</td></tr>
+            <tr><td><b>M</b></td><td>52 – 58 kg</td><td>86 – 90</td><td>68 – 72</td><td>92 – 96</td></tr>
+            <tr><td><b>L</b></td><td>58 – 64 kg</td><td>90 – 95</td><td>72 – 77</td><td>96 – 101</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><b>Bảo quản:</b> ${esc(km.care)}</p>
+      <div class="pdp-note-box"><b>Tùy chỉnh (COSTUMIZED):</b> Nếu chọn cỡ Tùy chỉnh, chuẩn bị sẵn số đo ngực, eo, mông và chiều dài mong muốn để bộ phận tư vấn xác nhận trước khi may.</div>`;
+  }else if(pdpTab==='guide'){
+    el.innerHTML=`
+      <ol class="pdp-steps">
+        <li><b>Chọn biến thể:</b> Chọn màu sắc (hiện tại: <b>${esc(mauChon||'Màu chủ đạo')}</b>), kích thước (XS–L hoặc Tùy chỉnh) và số lượng (tối đa ${Math.max(0,dang.ton)} SP).</li>
+        <li><b>Đưa vào giỏ / Đặt nhanh:</b> Bấm <b>Thêm vào giỏ</b> để kết hợp nhiều sản phẩm hoặc <b>Mua ngay</b> để mở thẳng form thanh toán.</li>
+        <li><b>Áp dụng ưu đãi &amp; giao nhận:</b> Tại giỏ hàng, nhập mã giảm giá${activeV.length?' (đang mở: <b>'+esc(activeV.join(', '))+'</b>)':''}, điền Họ tên, SĐT, địa chỉ và chọn <b>COD</b> hoặc <b>Chuyển khoản QR</b>.</li>
+        <li><b>Theo dõi đơn hàng:</b> Sau khi xác nhận, lưu mã <b>LS...</b> và kiểm tra trạng thái (<code>pending</code> → <code>confirmed</code> → <code>shipping</code> → <code>completed</code>) ở nút <b>Đơn</b> trên thanh điều hướng.</li>
+      </ol>
+      <div class="pdp-note-box"><b>Hỗ trợ trực tiếp:</b> Hotline <b>038.618.9420</b> · Email <b>hello@langstudio.vn</b> · Chi nhánh TP.HCM (37 Tôn Đức Thắng, Q.1), Hà Nội (4 Dã Tượng), Đà Nẵng (271 Nguyễn Văn Linh).</div>`;
+  }else if(pdpTab==='policy'){
+    el.innerHTML=`
+      <div class="pdp-spec-grid">
+        <div class="pdp-spec-item"><strong>Vận chuyển tiêu chuẩn</strong>Miễn phí từ <b>1.500.000₫</b> hoặc mã <b>FREESHIP</b>; dưới mức này phí <b>35.000₫</b>.</div>
+        <div class="pdp-spec-item"><strong>Đổi size / Đổi mẫu</strong>Trong <b>48 giờ</b> kể từ khi nhận hàng (còn tem mác, hóa đơn, chưa giặt ủi).</div>
+        <div class="pdp-spec-item"><strong>Thanh toán</strong>Hỗ trợ <b>COD</b> toàn quốc và <b>Chuyển khoản QR</b>.</div>
+        <div class="pdp-spec-item"><strong>Lỗi sản xuất / Giao nhầm</strong>Đổi miễn phí 100%; khuyến khích quay video mở kiện hàng.</div>
+      </div>
+      <div class="pdp-note-box"><b>Lưu ý đổi trả:</b> Sản phẩm đã qua sử dụng, chỉnh sửa phom hoặc may đo riêng theo số đo cá nhân không áp dụng đổi trả nếu không có lỗi từ nhà sản xuất.</div>`;
+  }else{
+    const list=docComments(dang.id);
+    el.innerHTML=`<form id="cmtForm" style="display:grid;grid-template-columns:1fr auto;gap:8px"><input name="author" required placeholder="Tên của bạn" style="background:var(--ivory);border:1px solid var(--line);padding:9px 11px"><button class="btn crimson sm" type="submit">Gửi bình luận</button><textarea name="text" rows="2" required placeholder="Chia sẻ cảm nhận..." style="grid-column:1/-1;background:var(--ivory);border:1px solid var(--line);padding:9px 11px"></textarea></form>`+list.map(c=>`<div class="cmt-card"><b>${esc(c.author)}</b> · <span class="meta">${esc(c.date)}</span><div>${esc(c.text)}</div></div>`).join('');
+  }
+}
+function renderQV(){
+  if(!dang)return;const out=dang.ton<=0;
+  const colors=normalizeColors(dang.colors,dang.mau);
+  if(!mauChon||!colors.some(c=>c.name===mauChon))mauChon=colors[0]?.name||'Màu chủ đạo';
+  const mediaList=getProductMediaList(dang,mauChon);if(pdpAngle>=mediaList.length)pdpAngle=0;
+  const related=SP.filter(p=>p.id!==dang.id).slice(0,4);
+  $('#qv').innerHTML=`
+    <div class="pdp-top">
+      <div class="pdp-crumb">
+        <button type="button" id="crumbHome">Trang chủ</button><span>/</span>
+        <button type="button" id="crumbGroup">${dang.nhom==='g2'?'Linen':'Đông 2026'}</button><span>/</span>
+        <span style="color:var(--gold)">${esc(dang.ten)}</span>
+      </div>
+      <button class="x" data-close>×</button>
+    </div>
+    <div class="pdp-body">
+      <div class="pdp-main">
+        <div>
+          <div class="pdp-stage-wrap ${pdpZoom?'zoomed':''}" id="pdpStageWrap">
+            <div class="pdp-stage">${anhAngle(dang,pdpAngle,false,mauChon)}</div>
+            <button type="button" class="pdp-arrow prev" id="pdpPrev">‹</button>
+            <button type="button" class="pdp-arrow next" id="pdpNext">›</button>
+            <button type="button" class="pdp-lb-btn" id="pdpLightbox">${pdpZoom?'Thu nhỏ':'Phóng to'}</button>
+          </div>
+          <div class="pdp-thumbs">${mediaList.map((m,i)=>`<button type="button" class="pdp-thumb" data-ang="${i}" aria-current="${i===pdpAngle}">${anhAngle(dang,i,false,mauChon)}</button>`).join('')}</div>
+        </div>
+        <div>
+          <div class="pdp-meta-row"><span class="pdp-sku">SKU: LS-${String(dang.id).padStart(4,'0')}</span><h2 class="pdp-title">${esc(dang.ten)}</h2></div>
+          <div class="pdp-price">${tien(dang.gia)}</div>
+          <span class="pdp-label">Màu sắc: <b>${esc(mauChon)}</b></span>
+          <div class="pdp-colors">${colors.map(c=>`<button type="button" class="color-opt" data-mau="${esc(c.name)}" aria-pressed="${c.name===mauChon}"><span class="color-swatch" style="background:${esc(c.hex)}"></span>${esc(c.name)}</button>`).join('')}</div>
+          <span class="pdp-label">Kích thước:</span>
+          <div class="pdp-sizes">${['XS','S','M','L','COSTUMIZED'].map(s=>`<button type="button" data-co="${s}" aria-pressed="${s===co}">${s==='COSTUMIZED'?'Tùy chỉnh':s}</button>`).join('')}</div>
+          <div class="stock-line ${out?'out':''}">${out?'Hết hàng':'Chỉ còn '+dang.ton+' sản phẩm'}</div>
+          <div class="pdp-cta-row">
+            <div class="stepper"><button type="button" id="pdpMinus">−</button><span id="pdpQtyVal">${pdpQty}</span><button type="button" id="pdpPlus">+</button></div>
+            <button type="button" class="btn solid" id="add" ${out?'disabled':''}>THÊM VÀO GIỎ</button>
+            <button type="button" class="btn crimson buy-now" id="pdpBuyNow" ${out?'disabled':''}>MUA NGAY</button>
+          </div>
+          <div id="added" class="meta" style="margin-top:8px"></div>
+          <div class="policy-card"><div class="policy-heading">Hotline</div><div class="hotline-num">038.618.9420</div><div class="policy-list"><div>Giao hàng miễn phí · Đổi trả 48h · COD / QR</div></div></div>
+        </div>
+      </div>
+      <div class="pdp-tabs-wrap">
+        <div class="pdp-tablist" role="tablist">
+          <button type="button" role="tab" data-pdptab="info" aria-selected="${pdpTab==='info'}">Thông tin</button>
+          <button type="button" role="tab" data-pdptab="guide" aria-selected="${pdpTab==='guide'}">Hướng dẫn mua</button>
+          <button type="button" role="tab" data-pdptab="policy" aria-selected="${pdpTab==='policy'}">Chính sách</button>
+          <button type="button" role="tab" data-pdptab="comments" aria-selected="${pdpTab==='comments'}">Bình luận (${docComments(dang.id).length})</button>
+        </div>
+        <div class="pdp-tabpanel" id="pdpTabPanel"></div>
+      </div>
+      <div class="pdp-related"><h3>Sản phẩm liên quan</h3><div class="pdp-related-grid">${related.map(r=>`<button type="button" class="rel-card" data-qv="${r.id}"><span class="pic">${anh(r,false)}</span><h4>${esc(r.ten)}</h4><span class="price">${tien(r.gia)}</span></button>`).join('')}</div></div>
+    </div>`;
+  renderPdpTabContent();
+}
+function xem(id){dang=timSP(id);if(!dang)return;co='M';mauChon='';pdpAngle=0;pdpQty=1;pdpTab='info';pdpZoom=false;renderQV();if(!$('#qv').open)$('#qv').showModal();$('#qv').scrollTop=0}
+
+function tinhTien(){const sub=gio.reduce((s,x)=>{const p=timSP(x.id);return s+(p?p.gia*x.sl:0)},0);const v=VOU.find(x=>x.active!==false&&x.code.toUpperCase()===voucher);let disc=0,free=sub>=1500000;if(v&&sub>=(Number(v.min)||0)){if(v.type==='percent')disc=Math.round(sub*(v.value||0)/100);else if(v.type==='amount')disc=Math.min(sub,v.value||0);else if(v.type==='freeship')free=true}return{sub,disc,ship:(sub===0||free)?0:35000,total:Math.max(0,sub-disc+((sub===0||free)?0:35000)),applied:v&&sub>=(Number(v.min)||0)?v.code:''}}
+function veGio(msg){const t=tinhTien();$('#cart').innerHTML=`<button class="x" data-close>×</button><h2>Giỏ hàng</h2>`+(gio.length?gio.map((x,i)=>{const p=timSP(x.id)||{ten:'SP',gia:0};return `<div class="line"><div><b>${esc(p.ten)}</b><br><span class="price">${esc(x.mau?x.mau+' · ':'')}Cỡ ${esc(x.co)} · ${tien(p.gia)}</span></div><span class="qty"><button data-i="${i}" data-d="-1">−</button> ${x.sl} <button data-i="${i}" data-d="1">+</button></span></div>`}).join('')+`<form id="vForm" style="display:flex;gap:8px;margin-top:12px"><input id="vInp" value="${esc(voucher)}" placeholder="Mã giảm giá" style="flex:1;border:1px solid var(--line);padding:8px 10px;background:var(--ivory)"><button class="btn sm" type="submit">Áp dụng</button></form><div class="total"><span>Tổng</span><span>${tien(t.total)}</span></div><button class="btn solid" id="goCheckout">Đặt hàng</button><p>${esc(msg||'')}</p>`:'<p style="clear:both">Giỏ hàng trống.</p>')}
+function veThanhToan(done){if(done){$('#checkout').innerHTML=`<button class="x" data-close>×</button><h2>Hóa đơn</h2><p>Mã: <b>${esc(done.code)}</b> · ${esc(done.name)} · Tổng: <b>${tien(done.total)}</b></p>`;return}const t=tinhTien();$('#checkout').innerHTML=`<button class="x" data-close>×</button><h2>Đặt hàng</h2><form id="cForm" class="checkout-grid"><div><label class="field">Họ tên<input id="cName" required></label><label class="field">SĐT<input id="cPhone" required></label><label class="field">Địa chỉ<input id="cAddr" required></label><label class="field">Thanh toán<select id="cPay"><option value="COD">COD</option><option value="Chuyển khoản QR">Chuyển khoản QR</option></select></label></div><div>${gio.map(x=>{const p=timSP(x.id)||{ten:'',gia:0};return `<div class="line"><div>${esc(p.ten)} (${esc(x.co)} ×${x.sl})</div><div>${tien(p.gia*x.sl)}</div></div>`}).join('')}<div class="total"><span>Tổng</span><span>${tien(t.total)}</span></div><button class="btn solid" type="submit" style="width:100%">Xác nhận</button></div></form>`;$('#cForm').onsubmit=e=>{e.preventDefault();const cur=docSP()||[];for(const x of gio){const p=cur.find(i=>Number(i.id)===Number(x.id));if(!p||p.ton<x.sl)return}for(const x of gio){const p=cur.find(i=>Number(i.id)===Number(x.id));p.ton=Math.max(0,p.ton-x.sl);p.daBan=Number(p.daBan||0)+x.sl}luuSP(cur);const order={code:'LS'+String(Date.now()).slice(-6),date:new Date().toLocaleDateString('vi-VN'),name:$('#cName').value.trim(),phone:$('#cPhone').value.trim(),addr:$('#cAddr').value.trim(),payLabel:$('#cPay').value,voucher:t.applied,items:gio.map(x=>{const p=cur.find(i=>Number(i.id)===Number(x.id));return{id:x.id,n:p.ten,mau:x.mau||'',co:x.co,p:p.gia,q:x.sl}}),total:t.total,status:'pending'};const list=docDon();list.unshift(order);luuDon(list);gio=[];voucher='';luuGio();veTrang();veThanhToan(order)}}
+function veDon(){const list=docDon();$('#ordersDlg').innerHTML=`<button class="x" data-close>×</button><h2>Đơn hàng (${list.length})</h2>`+(list.length?list.map(o=>`<div class="order-item"><b>${esc(o.code)}</b> · ${esc(o.status)} · <b>${tien(o.total)}</b><div class="meta">${esc(o.name)} · ${esc(o.phone)} · ${esc(o.addr)}</div></div>`).join(''):'<p>Chưa có đơn.</p>')}
+function addDangToCart(){if(!dang||dang.ton<=0)return false;const x=gio.find(i=>i.id===dang.id&&i.co===co&&(i.mau||'')===mauChon);x?x.sl+=pdpQty:gio.push({id:dang.id,mau:mauChon,co,sl:pdpQty});luuGio();$('#added').textContent='Đã thêm vào giỏ.';return true}
+
+$('#quickContactForm').addEventListener('submit',e=>{e.preventDefault();const fd=new FormData(e.target);const msgs=JSON.parse(localStorage.getItem(KM)||'[]');msgs.unshift({id:Date.now(),name:fd.get('name'),contact:fd.get('contact'),message:fd.get('message'),at:new Date().toLocaleString('vi-VN')});safeSet(KM,JSON.stringify(msgs));e.target.reset();$('#quickContactMsg').textContent='Đã gửi.'});
+$('#searchInp').addEventListener('input',veTrang);$('#groupSel').addEventListener('change',veTrang);$('#stockSel').addEventListener('change',veTrang);
+$('#clearSearch').addEventListener('click',()=>{$('#searchInp').value='';$('#groupSel').value='all';$('#stockSel').value='all';veTrang()});
+$('#syncNowBtn').addEventListener('click',veTrang);
+
+document.addEventListener('submit',e=>{
+  if(e.target.id==='vForm'){e.preventDefault();voucher=($('#vInp').value||'').trim().toUpperCase();const t=tinhTien();veGio(t.applied?'Đã áp dụng '+t.applied:'Mã không hợp lệ.')}
+  if(e.target.id==='cmtForm'&&dang){e.preventDefault();const fd=new FormData(e.target);const list=docComments(dang.id);list.unshift({author:String(fd.get('author')||'').trim()||'Khách',date:new Date().toLocaleDateString('vi-VN'),text:String(fd.get('text')||'').trim()});luuComments(dang.id,list);renderPdpTabContent()}
+});
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if('close' in b.dataset){b.closest('dialog').close();return}
+  if(b.dataset.openInfo){openInfoModal(b.dataset.openInfo);return}
+  if(b.id==='crumbHome'){$('#qv').close();location.hash='#top';return}
+  if(b.id==='crumbGroup'&&dang){const g=dang.nhom==='g2'?'g2':'g1';$('#groupSel').value=g;veTrang();$('#qv').close();location.hash=g==='g2'?'#linen':'#dong';return}
+  if(b.dataset.qv){xem(+b.dataset.qv);return}
+  if(b.id==='pdpPrev'){const len=getProductMediaList(dang,mauChon).length;pdpAngle=(pdpAngle-1+len)%len;pdpZoom=false;renderQV();return}
+  if(b.id==='pdpNext'){const len=getProductMediaList(dang,mauChon).length;pdpAngle=(pdpAngle+1)%len;pdpZoom=false;renderQV();return}
+  if(b.dataset.ang!==undefined){pdpAngle=+b.dataset.ang;pdpZoom=false;renderQV();return}
+  if(b.id==='pdpLightbox'){if(dang){$('#lbBody').innerHTML=anhAngle(dang,pdpAngle,false,mauChon);$('#lightbox').showModal()}return}
+  if(b.dataset.mau){mauChon=b.dataset.mau;pdpAngle=0;pdpZoom=false;renderQV();return}
+  if(b.dataset.co){co=b.dataset.co;renderQV();return}
+  if(b.id==='pdpMinus'){pdpQty=Math.max(1,pdpQty-1);renderQV();return}
+  if(b.id==='pdpPlus'&&dang){pdpQty=Math.min(Math.max(1,dang.ton),pdpQty+1);renderQV();return}
+  if(b.dataset.pdptab){pdpTab=b.dataset.pdptab;renderPdpTabContent();document.querySelectorAll('[data-pdptab]').forEach(x=>x.setAttribute('aria-selected',x===b));return}
+  if(b.id==='add'){addDangToCart();return}
+  if(b.id==='pdpBuyNow'){if(addDangToCart()){$('#qv').close();veThanhToan(null);$('#checkout').showModal()}return}
+  if(b.dataset.i!==undefined){const x=gio[+b.dataset.i];if(!x)return;const p=timSP(x.id);const d=+b.dataset.d;if(d>0&&p&&x.sl+1>p.ton){veGio('Chỉ còn '+p.ton);return}x.sl+=d;if(x.sl<1)gio.splice(+b.dataset.i,1);luuGio();veGio();return}
+  if(b.id==='cartBtn'){veGio();$('#cart').showModal()}
+  if(b.id==='ordersBtn'){veDon();$('#ordersDlg').showModal()}
+  if(b.id==='goCheckout'){if(!gio.length)return;$('#cart').close();veThanhToan(null);$('#checkout').showModal()}
+});
+
+$('#qv').addEventListener('click',e=>{if(e.target.closest('#pdpStageWrap')&&!e.target.closest('button')){pdpZoom=!pdpZoom;renderQV()}});
+window.addEventListener('keydown',e=>{if(e.altKey&&e.shiftKey&&e.key.toLowerCase()==='a')location.href='./admin.html'});
+window.addEventListener('storage',e=>{if(!e.key||SYNC_KEYS.includes(e.key))veTrang()});
+luuGio();veTrang();
+</script>
+</body>
+</html>
